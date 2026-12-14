@@ -1,24 +1,26 @@
 ---
-date: '2026-09-05'
-description: Pelajari cara menyembunyikan overflow teks Excel saat mengonversi Excel
-  ke HTML menggunakan GroupDocs.Viewer for Java. Panduan langkah‑demi‑langkah dengan
+date: '2026-12-14'
+description: Pelajari cara menyembunyikan kelebihan teks Excel saat mengonversi Excel
+  ke HTML menggunakan GroupDocs.Viewer for Java. Panduan langkah demi langkah dengan
   penyiapan, kode, dan praktik terbaik.
+images:
+- /java/advanced-rendering/groupdocs-viewer-java-adjust-text-overflow-spreadsheets/og-image.png
 keywords:
 - hide text overflow excel
-- hide overflow excel cells
 - convert excel to html java
-- excel html rendering
-- render excel html java
-lastmod: '2026-09-05'
-og_description: Sembunyikan overflow teks Excel saat mengonversi spreadsheet ke HTML
+- hide overflow text excel
+- render excel as html
+- how to hide overflow excel
+lastmod: '2026-12-14'
+og_description: Sembunyikan kelebihan teks Excel saat mengonversi spreadsheet ke HTML
   menggunakan GroupDocs.Viewer for Java. Ikuti tutorial terperinci ini untuk mendapatkan
   output yang bersih dan profesional.
 og_image_alt: Illustration of Excel text overflow being hidden in HTML using GroupDocs.Viewer
   for Java
-og_title: Sembunyikan overflow teks Excel dengan GroupDocs.Viewer for Java
+og_title: Sembunyikan kelebihan teks Excel dengan GroupDocs.Viewer for Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-14'
   description: Learn how to hide text overflow Excel when converting Excel to HTML
     using GroupDocs.Viewer for Java. Step‑by‑step guide with setup, code, and best
     practices.
@@ -38,15 +40,18 @@ schemas:
       is a placeholder that the viewer replaces with the page number, giving you files
       like `page_1.html`, `page_2.html`, etc.'
   - name: set up HtmlViewOptions
-    text: '`HtmlViewOptions` is the configuration class that defines how the viewer
-      renders documents to HTML, including resource handling and styling options.
-      Tell the viewer to embed resources and hide overflowed cell text. *Explanation*:
-      `TextOverflowMode.HIDE_TEXT` is the key setting that **prevent overflo'
+    text: '`HtmlViewOptions` is the configuration object that controls how the viewer
+      renders documents to HTML. `SpreadsheetOptions` provides spreadsheet‑specific
+      rendering settings for HtmlViewOptions. `TextOverflowMode` enum defines how
+      cell text overflow is handled during rendering. *Explanation*: `TextOverflowMode.HIDE_TEXT`
+      is the key setting that **prevents overflow in Excel** cells during the **render
+      Excel as HTML** process.'
   - name: render your document
     text: 'Run the viewer with the configured options. **Definition anchor:** `Viewer`
       is the core class of GroupDocs.Viewer that reads a source document and produces
       output in the desired format. *Explanation*: The `view` method reads the sample
-      workbook, applies the overflow rule, and writes the HTML files t'
+      workbook, applies the overflow rule, and writes the HTML files to the folder
+      defined earlier.'
   type: HowTo
 - questions:
   - answer: It’s a Java library that renders over 100 document formats—including Excel—to
@@ -70,7 +75,7 @@ tags:
 - GroupDocs.Viewer
 - Java spreadsheet rendering
 - HTML conversion
-title: Sembunyikan overflow teks Excel dengan GroupDocs.Viewer for Java
+title: Sembunyikan kelebihan teks Excel dengan GroupDocs.Viewer for Java
 type: docs
 url: /id/java/advanced-rendering/groupdocs-viewer-java-adjust-text-overflow-spreadsheets/
 weight: 1
@@ -78,24 +83,24 @@ weight: 1
 
 # Sembunyikan overflow teks Excel dengan GroupDocs.Viewer untuk Java
 
-Saat Anda **menyembunyikan overflow teks Excel** sel saat mengonversi spreadsheet ke HTML, hasilnya terlihat bersih dan profesional. Dalam tutorial ini Anda akan belajar cara mengonfigurasi GroupDocs.Viewer untuk Java sehingga setiap konten sel yang melebihi batas sel hanya disembunyikan. Teknik ini ideal untuk portal web, dasbor pelaporan, dan situasi apa pun di mana tata letak yang rapi penting.
+Saat Anda **menyembunyikan overflow teks Excel** sel saat mengonversi spreadsheet ke HTML, hasilnya terlihat bersih dan profesional. Dalam tutorial ini Anda akan belajar cara mengonfigurasi GroupDocs.Viewer untuk Java sehingga konten sel apa pun yang melebihi batas sel hanya disembunyikan. Teknik ini ideal untuk portal web, dasbor pelaporan, dan situasi apa pun di mana tata letak yang rapi penting.
 
 ![Sesuaikan Overflow Teks pada Spreadsheet Excel dengan GroupDocs.Viewer untuk Java](/viewer/advanced-rendering/adjust-text-overflow-in-excel-spreadsheets-java.png)
 
 [Sesuaikan Overflow Teks pada Spreadsheet Excel dengan GroupDocs.Viewer untuk Java](/viewer/advanced-rendering/adjust-text-overflow-in-excel-spreadsheets-java.png)
 
 ## Jawaban Cepat
-- **Apa yang dilakukan “hide text overflow excel”?** Itu menekan setiap konten sel yang melebihi lebar atau tinggi sel selama rendering HTML.  
+- **Apa yang dilakukan “hide text overflow excel”?** Itu menekan semua konten sel yang melebihi lebar atau tinggi sel selama rendering HTML.  
 - **Pustaka mana yang menangani ini?** GroupDocs.Viewer untuk Java menyediakan opsi `TextOverflowMode.HIDE_TEXT`.  
 - **Apakah saya memerlukan lisensi?** Lisensi sementara tersedia untuk evaluasi; lisensi penuh diperlukan untuk produksi.  
 - **Bisakah saya juga mengonversi Excel ke HTML?** Ya – viewer yang sama mengonversi file Excel ke HTML sambil menerapkan pengaturan overflow.  
-- **Apakah pendekatan ini cocok untuk workbook besar?** Tentu saja, cukup ikuti tips kinerja di bagian “Pertimbangan kinerja”.
+- **Apakah pendekatan ini cocok untuk workbook besar?** Tentu saja, cukup ikuti tip kinerja di bagian “Pertimbangan Kinerja”.
 
 ## Apa itu hide text overflow Excel?
-**Hide text overflow Excel** adalah mode rendering yang memberi tahu viewer untuk memotong teks apa pun yang sebaliknya akan meluber di luar batas sel yang ditentukan ketika lembar Excel diubah menjadi HTML. Ini menjaga tata letak tetap rapi, terutama untuk dasbor atau laporan yang ditampilkan di peramban.
+`Hide text overflow Excel` adalah mode rendering yang menginstruksikan viewer untuk memotong teks sel apa pun yang melebihi batasnya selama konversi HTML. Ini menjaga tata letak tetap rapi, terutama untuk dasbor atau laporan yang ditampilkan di peramban. Dengan menyembunyikan overflow, Anda mencegah string panjang memutus alur visual tabel, memastikan tampilan konsisten di semua perangkat.
 
-## Mengapa menggunakan GroupDocs.Viewer untuk mengonversi excel ke html?
-GroupDocs.Viewer mendukung **100+** format dokumen dan dapat merender workbook Excel 500‑halaman ke HTML dalam waktu kurang dari 8 detik pada server tipikal, semuanya tanpa memerlukan Microsoft Office. Mesin sisi‑servernya memberi Anda kontrol detail—seperti menyembunyikan teks yang overflow—sementara menjaga penggunaan memori rendah (kurang dari 200 MB untuk sebagian besar workbook besar).
+## Mengapa menggunakan GroupDocs.Viewer untuk mengonversi Excel ke HTML?
+GroupDocs.Viewer adalah pustaka Java yang merender lebih dari 100 format dokumen ke HTML, PDF, dan gambar tanpa Microsoft Office. Ia memproses workbook Excel 500‑halaman ke HTML dalam waktu kurang dari 8 detik pada server standar, menggunakan kurang dari 200 MB memori, dan menawarkan opsi detail seperti menyembunyikan teks yang overflow. Angka kinerja ini menjadikannya pilihan andal untuk aplikasi web dengan lalu lintas tinggi.
 
 ## Prasyarat
 - **Java Development Kit (JDK)** – versi 8 atau lebih baru.  
@@ -126,16 +131,15 @@ Tambahkan pustaka viewer ke proyek Maven Anda.
 ### Akuisisi Lisensi
 Dapatkan lisensi sementara untuk membuka semua fitur:
 
-- **Uji coba gratis**: Unduh versi terbaru dari [GroupDocs Releases](https://releases.groupdocs.com/viewer/java/).  
-- **Lisensi sementara**: Minta melalui [GroupDocs Temporary License Page](https://purchase.groupdocs.com/temporary-license/).  
-- **Pembelian**: Beli lisensi penuh di [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy).
+- **Uji coba Gratis**: Download versi terbaru dari [GroupDocs Releases](https://releases.groupdocs.com/viewer/java/).  
+- **Lisensi Sementara**: Request via [GroupDocs Temporary License Page](https://purchase.groupdocs.com/temporary-license/).  
+- **Pembelian**: Buy a full license at [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy).
 
 ## Cara mengonversi Excel ke HTML menggunakan Java
-`Viewer` adalah kelas utama GroupDocs.Viewer yang memuat dokumen dan merendernya ke format yang diinginkan.  
-Untuk mengonversi workbook Excel ke HTML dengan GroupDocs.Viewer untuk Java, buat instance `Viewer` yang menunjuk ke file .xlsx, konfigurasikan `HtmlViewOptions` dengan `SpreadsheetOptions.setTextOverflowMode(TextOverflowMode.HIDE_TEXT)`, dan panggil `viewer.view(htmlOptions)`. Viewer akan menghasilkan halaman HTML untuk setiap sheet, secara otomatis menerapkan pengaturan hide‑overflow.
+`Viewer` adalah kelas inti yang membaca dokumen sumber dan merendernya ke format yang dipilih. Buat instance `Viewer` dengan path file Excel, konfigurasikan `HtmlViewOptions` untuk menyembunyikan overflow, dan panggil `viewer.view(htmlOptions)`. Viewer akan menghasilkan satu file HTML per worksheet, secara otomatis menerapkan aturan `TextOverflowMode.HIDE_TEXT`. Anda juga dapat menentukan folder output khusus dan pola penamaan untuk mengatur halaman yang dihasilkan.
 
 ### Langkah 1: tentukan direktori output
-Tentukan di mana file HTML yang dirender akan disimpan.
+Tentukan di mana file HTML yang dirender akan disimpan. `Utils.getOutputDirectoryPath` mengembalikan path ke direktori output, membuatnya jika belum ada.
 
 ```java
 Path outputDirectory = Utils.getOutputDirectoryPath("YOUR_OUTPUT_DIRECTORY");
@@ -143,30 +147,25 @@ Path outputDirectory = Utils.getOutputDirectoryPath("YOUR_OUTPUT_DIRECTORY");
 
 *Penjelasan*: `Utils.getOutputDirectoryPath` membuat (atau menggunakan kembali) folder bernama **YOUR_OUTPUT_DIRECTORY** di dalam folder output proyek.
 
-### Langkah 2: konfigurasikan jalur file halaman
+### Langkah 2: konfigurasikan path file halaman
 Buat pola penamaan untuk setiap halaman HTML yang dihasilkan.
 
 ```java
 Path pageFilePathFormat = outputDirectory.resolve("page_{0}.html");
 ```
 
-*Penjelasan*: `{0}` adalah placeholder yang digantikan viewer dengan nomor halaman, menghasilkan file seperti `page_1.html`, `page_2.html`, dll.
+*Penjelasan*: `{0}` adalah placeholder yang diganti viewer dengan nomor halaman, menghasilkan file seperti `page_1.html`, `page_2.html`, dll.
 
 ### Langkah 3: siapkan HtmlViewOptions
-`HtmlViewOptions` adalah kelas konfigurasi yang menentukan bagaimana viewer merender dokumen ke HTML, termasuk penanganan sumber daya dan opsi styling.  
-Beritahu viewer untuk menyematkan sumber daya dan menyembunyikan teks sel yang overflow.
+`HtmlViewOptions` adalah objek konfigurasi yang mengontrol bagaimana viewer merender dokumen ke HTML. `SpreadsheetOptions` menyediakan pengaturan rendering khusus spreadsheet untuk HtmlViewOptions. Enum `TextOverflowMode` mendefinisikan bagaimana overflow teks sel ditangani selama rendering. *Penjelasan*: `TextOverflowMode.HIDE_TEXT` adalah pengaturan kunci yang **mencegah overflow pada sel Excel** selama proses **render Excel sebagai HTML**.
 
 ```java
 HtmlViewOptions viewOptions = HtmlViewOptions.forEmbeddedResources(pageFilePathFormat);
 viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT);
 ```
 
-*Penjelasan*: `TextOverflowMode.HIDE_TEXT` adalah pengaturan kunci yang **mencegah overflow pada sel excel** selama proses **render excel as html**.
-
 ### Langkah 4: render dokumen Anda
-Jalankan viewer dengan opsi yang dikonfigurasi.
-
-**Definisi anchor:** `Viewer` adalah kelas inti GroupDocs.Viewer yang membaca dokumen sumber dan menghasilkan output dalam format yang diinginkan.  
+`Viewer` adalah kelas inti GroupDocs.Viewer yang membaca dokumen sumber dan menghasilkan output dalam format yang diinginkan. Jalankan viewer dengan opsi yang telah dikonfigurasi.
 
 ```java
 try (Viewer viewer = new Viewer(TestFiles.SAMPLE_XLSX_WITH_TEXT_OVERFLOW)) {
@@ -177,42 +176,40 @@ try (Viewer viewer = new Viewer(TestFiles.SAMPLE_XLSX_WITH_TEXT_OVERFLOW)) {
 *Penjelasan*: Metode `view` membaca workbook contoh, menerapkan aturan overflow, dan menulis file HTML ke folder yang telah ditentukan sebelumnya.
 
 ## Cara mencegah overflow teks Excel
-`HtmlViewOptions` adalah objek konfigurasi yang mengontrol pengaturan rendering HTML untuk viewer.  
-`viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT)` harus dipanggil sebelum memanggil `viewer.view(...)` untuk memastikan setiap sheet menghormati aturan hide‑overflow. Anda juga dapat mengatur flag ini pada objek `SpreadsheetOptions` individual jika memerlukan kontrol tingkat sheet. Flag `TextOverflowMode.HIDE_TEXT` yang sama berfungsi pada tingkat sheet, memberi Anda kontrol yang tepat.
+`HtmlViewOptions` adalah objek konfigurasi yang mengontrol bagaimana viewer merender dokumen ke HTML. Setel `viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT)` sebelum memanggil `viewer.view(...)` untuk memastikan setiap worksheet menyembunyikan teks sel yang overflow. Anda juga dapat mengatur flag ini pada objek `SpreadsheetOptions` individual jika memerlukan kontrol tingkat sheet. Flag `TextOverflowMode.HIDE_TEXT` yang sama berfungsi pada tingkat sheet, memberi Anda kontrol yang tepat.
 
 ## Cara merender Excel sebagai HTML
-`HtmlViewOptions` adalah kelas konfigurasi yang menentukan bagaimana viewer merender dokumen ke HTML, termasuk penanganan sumber daya dan opsi styling.  
-Gunakan `HtmlViewOptions` untuk menentukan apakah sumber daya disematkan atau eksternal, atur string CSS khusus dengan `setCustomCss`, dan sesuaikan resolusi gambar melalui `setImageResolution`. Gabungkan pengaturan ini dengan `TextOverflowMode.HIDE_TEXT` untuk menghasilkan output HTML yang halus yang sesuai dengan pedoman merek Anda dan memastikan styling konsisten di seluruh halaman.
+Merender Excel sebagai HTML dengan GroupDocs.Viewer mengonversi setiap worksheet menjadi halaman HTML terpisah. Gunakan `HtmlViewOptions` untuk menyematkan sumber daya, menerapkan string CSS khusus, dan mengatur resolusi gambar. Gabungkan pengaturan ini dengan `TextOverflowMode.HIDE_TEXT` untuk menghasilkan HTML yang halus, konsisten dengan merek, dan tampil dengan benar di semua peramban.
 
 ## Cara menyembunyikan overflow Excel pada workbook besar
-Render setiap sheet secara individual dengan melakukan loop pada `viewer.getDocumentInfo().getPages()` dan memanggil `viewer.view` untuk setiap halaman, kemudian menyimpan hasilnya dalam cache. Ini mengurangi tekanan memori dan mempercepat permintaan berulang untuk workbook yang sama. Selalu tutup instance `Viewer` dengan try‑with‑resources untuk segera membebaskan sumber daya native.
+`Viewer` dapat merender sheet individual secara berurutan untuk membatasi konsumsi memori. Loop melalui `viewer.getDocumentInfo().getPages()`, panggil `viewer.view` untuk setiap halaman dengan `HtmlViewOptions` yang sama, dan cache HTML yang dihasilkan. Gunakan try‑with‑resources untuk menutup instance `Viewer` dengan cepat, menjaga puncak memori di bawah 250 MB bahkan untuk workbook 300‑sheet. Pendekatan sheet‑by‑sheet ini juga mempercepat permintaan berulang untuk workbook yang sama.
 
 ## Kasus penggunaan umum dan manfaat
-- **Portal web** – Menampilkan tabel keuangan tanpa string panjang yang merusak tata letak.  
-- **Dasbor analitik data** – Menjaga dataset besar tetap dapat dibaca dengan menyembunyikan teks berlebih.  
+- **Portal web** – Tampilkan tabel keuangan tanpa string panjang merusak tata letak.  
+- **Dasbor analitik data** – Jaga dataset besar tetap dapat dibaca dengan menyembunyikan teks berlebih.  
 - **Pelaporan pelanggan** – Menyampaikan laporan HTML yang bersih dan ramah pencetakan.  
 
-Dengan menggunakan **hide text overflow Excel**, Anda memastikan bahwa tampilan visual tetap konsisten di seluruh peramban dan perangkat.
+Dengan menggunakan **hide text overflow Excel**, Anda memastikan presentasi visual tetap konsisten di semua peramban dan perangkat.
 
-## Pertimbangan kinerja
-- **Manajemen memori** – Lepaskan instance `Viewer` segera (seperti yang ditunjukkan dengan try‑with‑resources).  
-- **Sumber daya tersemat** – Menyematkan gambar dan style mengurangi jumlah permintaan HTTP tetapi meningkatkan ukuran HTML; pilih mode yang sesuai dengan batasan bandwidth Anda.  
+## Pertimbangan Kinerja
+- **Manajemen memori** – Lepaskan instance `Viewer` dengan cepat (seperti yang ditunjukkan dengan try‑with‑resources).  
+- **Sumber daya tersemat** – Menyematkan gambar dan gaya mengurangi jumlah permintaan HTTP tetapi meningkatkan ukuran HTML; pilih mode yang sesuai dengan batasan bandwidth Anda.  
 - **Caching** – Simpan HTML yang dirender untuk workbook yang sering diakses guna menghindari pemrosesan ulang.  
 
-GroupDocs.Viewer memproses workbook 300‑sheet dalam waktu kurang dari 12 detik sambil menjaga memori puncak di bawah 250 MB, berkat arsitektur streamingnya.
+GroupDocs.Viewer memproses workbook 300‑sheet dalam waktu kurang dari 12 detik sambil menjaga puncak memori di bawah 250 MB, berkat arsitektur streamingnya.
 
 ## Masalah umum dan solusi
 - **Viewer tidak melepaskan memori** – Pastikan Anda menggunakan pola try‑with‑resources; `Viewer` mengimplementasikan `AutoCloseable`.  
 - **Overflow masih muncul** – Periksa kembali bahwa `viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT);` dipanggil *sebelum* `viewer.view(viewOptions)`.  
-- **Style hilang** – Jika Anda beralih dari sumber daya tersemat ke eksternal, pastikan halaman HTML Anda menautkan ke file CSS yang dihasilkan.
+- **Gaya hilang** – Jika Anda beralih dari sumber daya tersemat ke eksternal, pastikan halaman HTML Anda menautkan ke file CSS yang dihasilkan.
 
-## Pertanyaan yang sering diajukan
+## Pertanyaan yang Sering Diajukan
 
 **Q: Apa itu GroupDocs.Viewer untuk Java?**  
 A: Itu adalah pustaka Java yang merender lebih dari 100 format dokumen—termasuk Excel—ke HTML, PDF, PNG, dan lainnya, tanpa memerlukan Microsoft Office di server.
 
 **Q: Bagaimana cara menangani file Excel besar dengan overflow teks?**  
-A: Gunakan `TextOverflowMode.HIDE_TEXT` seperti yang ditunjukkan, dan aktifkan caching atau proses file sheet‑per‑sheet untuk menjaga penggunaan memori rendah.
+A: Gunakan `TextOverflowMode.HIDE_TEXT` seperti yang ditunjukkan, dan aktifkan caching atau proses file sheet‑by‑sheet untuk menjaga penggunaan memori tetap rendah.
 
 **Q: Bisakah saya menyesuaikan output HTML lebih lanjut?**  
 A: Ya. `HtmlViewOptions` menyediakan banyak pengaturan—seperti CSS khusus, penanganan gambar, dan kontrol ukuran halaman—sehingga Anda dapat menyesuaikan HTML dengan merek Anda.
@@ -221,23 +218,23 @@ A: Ya. `HtmlViewOptions` menyediakan banyak pengaturan—seperti CSS khusus, pen
 A: Lupa melepaskan instance `Viewer`, atau memanggil pengaturan overflow setelah `viewer.view`, akan menyebabkan kebocoran memori atau penyembunyian yang tidak efektif.
 
 **Q: Di mana saya dapat mendapatkan bantuan atau contoh lebih lanjut?**  
-A: Kunjungi [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9) untuk bantuan komunitas dan dokumentasi resmi.
+A: Kunjungi [Forum Dukungan GroupDocs](https://forum.groupdocs.com/c/viewer/9) untuk bantuan komunitas dan dokumentasi resmi.
 
 ## Kesimpulan
-Dengan mengikuti langkah-langkah di atas, Anda dapat **hide text overflow Excel** sel saat Anda **mengonversi excel ke html** dengan GroupDocs.Viewer untuk Java. Konfigurasi sederhana ini secara dramatis meningkatkan keterbacaan spreadsheet yang dirender dan terintegrasi mulus ke dalam solusi pelaporan berbasis web.
+Dengan mengikuti langkah-langkah di atas, Anda dapat **menyembunyikan overflow teks Excel** sel saat **mengonversi Excel ke HTML** dengan GroupDocs.Viewer untuk Java. Konfigurasi sederhana ini secara dramatis meningkatkan keterbacaan spreadsheet yang dirender dan terintegrasi mulus ke dalam solusi pelaporan berbasis web.
 
 **Sumber Daya**  
-- **Dokumentasi:** [GroupDocs.Viewer Java Documentation](https://docs.groupdocs.com/viewer/java/)  
-- **Referensi API:** [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/)  
-- **Unduh:** [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/)  
-- **Pembelian:** [Buy GroupDocs License](https://purchase.groupdocs.com/buy)  
-- **Uji coba gratis:** [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/)  
-- **Lisensi sementara:** [Request Temporary License](https://purchase.groupdocs.com/temporary-license/)
+- **Dokumentasi:** [Dokumentasi GroupDocs.Viewer Java](https://docs.groupdocs.com/viewer/java/)  
+- **Referensi API:** [Referensi API GroupDocs](https://reference.groupdocs.com/viewer/java/)  
+- **Unduhan:** [Unduhan GroupDocs](https://releases.groupdocs.com/viewer/java/)  
+- **Pembelian:** [Beli Lisensi GroupDocs](https://purchase.groupdocs.com/buy)  
+- **Uji Coba Gratis GroupDocs:** [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/)  
+- **Minta Lisensi Sementara:** [Request Temporary License](https://purchase.groupdocs.com/temporary-license/)
 
 ---
 
-**Terakhir diperbarui:** 2026-09-05  
-**Diuji dengan:** GroupDocs.Viewer 25.2 untuk Java  
+**Terakhir Diperbarui:** 2026-12-14  
+**Diuji Dengan:** GroupDocs.Viewer 25.2 for Java  
 **Penulis:** GroupDocs  
 
 ---

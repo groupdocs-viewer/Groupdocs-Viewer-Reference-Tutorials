@@ -1,24 +1,26 @@
 ---
-date: '2026-09-05'
+date: '2026-12-14'
 description: Dowiedz się, jak ukryć przepełnienie tekstu w Excelu podczas konwertowania
-  plików Excel na HTML za pomocą GroupDocs.Viewer for Java. Przewodnik krok po kroku
+  plików Excel na HTML przy użyciu GroupDocs.Viewer for Java. Przewodnik krok po kroku
   z konfiguracją, kodem i najlepszymi praktykami.
+images:
+- /java/advanced-rendering/groupdocs-viewer-java-adjust-text-overflow-spreadsheets/og-image.png
 keywords:
 - hide text overflow excel
-- hide overflow excel cells
 - convert excel to html java
-- excel html rendering
-- render excel html java
-lastmod: '2026-09-05'
+- hide overflow text excel
+- render excel as html
+- how to hide overflow excel
+lastmod: '2026-12-14'
 og_description: Ukryj przepełnienie tekstu w Excelu podczas konwertowania arkuszy
-  kalkulacyjnych na HTML za pomocą GroupDocs.Viewer for Java. Skorzystaj z tego szczegółowego
-  samouczka, aby uzyskać czysty, profesjonalny wynik.
+  kalkulacyjnych na HTML przy użyciu GroupDocs.Viewer for Java. Skorzystaj z tego
+  szczegółowego samouczka, aby uzyskać czysty, profesjonalny wynik.
 og_image_alt: Illustration of Excel text overflow being hidden in HTML using GroupDocs.Viewer
   for Java
-og_title: Ukryj przepełnienie tekstu w Excelu za pomocą GroupDocs.Viewer for Java
+og_title: Ukryj przepełnienie tekstu w Excelu z GroupDocs.Viewer for Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-14'
   description: Learn how to hide text overflow Excel when converting Excel to HTML
     using GroupDocs.Viewer for Java. Step‑by‑step guide with setup, code, and best
     practices.
@@ -38,15 +40,18 @@ schemas:
       is a placeholder that the viewer replaces with the page number, giving you files
       like `page_1.html`, `page_2.html`, etc.'
   - name: set up HtmlViewOptions
-    text: '`HtmlViewOptions` is the configuration class that defines how the viewer
-      renders documents to HTML, including resource handling and styling options.
-      Tell the viewer to embed resources and hide overflowed cell text. *Explanation*:
-      `TextOverflowMode.HIDE_TEXT` is the key setting that **prevent overflo'
+    text: '`HtmlViewOptions` is the configuration object that controls how the viewer
+      renders documents to HTML. `SpreadsheetOptions` provides spreadsheet‑specific
+      rendering settings for HtmlViewOptions. `TextOverflowMode` enum defines how
+      cell text overflow is handled during rendering. *Explanation*: `TextOverflowMode.HIDE_TEXT`
+      is the key setting that **prevents overflow in Excel** cells during the **render
+      Excel as HTML** process.'
   - name: render your document
     text: 'Run the viewer with the configured options. **Definition anchor:** `Viewer`
       is the core class of GroupDocs.Viewer that reads a source document and produces
       output in the desired format. *Explanation*: The `view` method reads the sample
-      workbook, applies the overflow rule, and writes the HTML files t'
+      workbook, applies the overflow rule, and writes the HTML files to the folder
+      defined earlier.'
   type: HowTo
 - questions:
   - answer: It’s a Java library that renders over 100 document formats—including Excel—to
@@ -70,32 +75,32 @@ tags:
 - GroupDocs.Viewer
 - Java spreadsheet rendering
 - HTML conversion
-title: Ukryj przepełnienie tekstu w Excelu za pomocą GroupDocs.Viewer for Java
+title: Ukryj przepełnienie tekstu w Excelu z GroupDocs.Viewer for Java
 type: docs
 url: /pl/java/advanced-rendering/groupdocs-viewer-java-adjust-text-overflow-spreadsheets/
 weight: 1
 ---
 
-# Ukryj przepełnienie tekstu w Excelu za pomocą GroupDocs.Viewer dla Javy
+# Ukryj przepełnienie tekstu w Excelu przy użyciu GroupDocs.Viewer dla Javy
 
-Kiedy **ukrywasz przepełnienie tekstu w Excelu** komórki podczas konwertowania arkusza kalkulacyjnego do HTML, wynik wygląda czysto i profesjonalnie. W tym samouczku nauczysz się, jak skonfigurować GroupDocs.Viewer dla Javy, aby wszelki zawartość komórki, która przekracza jej granice, została po prostu ukryta. Ta technika jest idealna dla portalów internetowych, pulpitów raportowych i wszelkich sytuacji, w których ważny jest schludny układ.
+Kiedy **hide text overflow Excel** komórki podczas konwertowania arkusza kalkulacyjnego do HTML, wynik wygląda czysto i profesjonalnie. W tym samouczku dowiesz się, jak skonfigurować GroupDocs.Viewer dla Javy, aby wszelki tekst w komórce przekraczający jej granice był po prostu ukryty. Ta technika jest idealna dla portalów internetowych, pulpitów raportowych i każdej sytuacji, w której ważny jest schludny układ.
 
-![Dostosuj przepełnienie tekstu w arkuszach Excel za pomocą GroupDocs.Viewer dla Java](/viewer/advanced-rendering/adjust-text-overflow-in-excel-spreadsheets-java.png)
+![Dostosuj przepełnienie tekstu w arkuszach Excel przy użyciu GroupDocs.Viewer dla Javy](/viewer/advanced-rendering/adjust-text-overflow-in-excel-spreadsheets-java.png)
 
-[ Dostosuj przepełnienie tekstu w arkuszach Excel za pomocą GroupDocs.Viewer dla Java](/viewer/advanced-rendering/adjust-text-overflow-in-excel-spreadsheets-java.png)
+[Dostosuj przepełnienie tekstu w arkuszach Excel przy użyciu GroupDocs.Viewer dla Javy](/viewer/advanced-rendering/adjust-text-overflow-in-excel-spreadsheets-java.png)
 
 ## Szybkie odpowiedzi
-- **Co robi „ukryj przepełnienie tekstu w Excelu”?** Usuwa wszelką zawartość komórki, która przekracza jej szerokość lub wysokość podczas renderowania HTML.  
-- **Która biblioteka obsługuje to?** GroupDocs.Viewer dla Javy udostępnia opcję `TextOverflowMode.HIDE_TEXT`.  
-- **Czy potrzebuję licencji?** Dostępna jest tymczasowa licencja do oceny; pełna licencja jest wymagana w środowisku produkcyjnym.  
+- **Co robi „hide text overflow excel”?** Ukrywa wszelki tekst w komórce, który przekracza szerokość lub wysokość komórki podczas renderowania HTML.  
+- **Która biblioteka obsługuje to?** GroupDocs.Viewer for Java udostępnia opcję `TextOverflowMode.HIDE_TEXT`.  
+- **Czy potrzebna jest licencja?** Dostępna jest tymczasowa licencja do oceny; pełna licencja jest wymagana w środowisku produkcyjnym.  
 - **Czy mogę także konwertować Excel do HTML?** Tak – ten sam viewer konwertuje pliki Excel do HTML, stosując ustawienie przepełnienia.  
 - **Czy to podejście jest odpowiednie dla dużych skoroszytów?** Absolutnie, wystarczy zastosować wskazówki dotyczące wydajności w sekcji „Rozważania dotyczące wydajności”.
 
-## Co to jest ukrycie przepełnienia tekstu w Excelu?
-**Ukrycie przepełnienia tekstu w Excelu** to tryb renderowania, który instruuje viewer, aby obcinał wszelki tekst, który w przeciwnym razie wykraczałby poza określone granice komórki, gdy arkusz Excel jest przekształcany do HTML. Dzięki temu układ pozostaje schludny, szczególnie w dashboardach lub raportach wyświetlanych w przeglądarkach.
+## Co to jest hide text overflow Excel?
+`Hide text overflow Excel` to tryb renderowania, który instruuje viewer, aby obcinał wszelki tekst w komórce przekraczający jej granice podczas konwersji do HTML. Dzięki temu układ pozostaje schludny, szczególnie w dashboardach lub raportach wyświetlanych w przeglądarkach. Ukrywając przepełnienie, zapobiegasz rozbijaniu długich ciągów tekstowych, co zapewnia spójny wygląd tabel na różnych urządzeniach.
 
 ## Dlaczego używać GroupDocs.Viewer do konwersji Excel do HTML?
-GroupDocs.Viewer obsługuje **ponad 100** formatów dokumentów i może renderować 500‑stronicowy skoroszyt Excel do HTML w mniej niż 8 sekund na typowym serwerze, bez konieczności posiadania Microsoft Office. Jego silnik po stronie serwera daje precyzyjną kontrolę — taką jak ukrywanie przepełnionego tekstu — przy jednoczesnym niskim zużyciu pamięci (poniżej 200 MB dla większości dużych skoroszytów).
+GroupDocs.Viewer to biblioteka Java, która renderuje ponad 100 formatów dokumentów do HTML, PDF i obrazów bez potrzeby Microsoft Office. Przetwarza 500‑stronicowy skoroszyt Excel do HTML w mniej niż 8 sekund na standardowym serwerze, zużywając mniej niż 200 MB pamięci, i oferuje szczegółowe opcje, takie jak ukrywanie przepełnionego tekstu. Te wyniki wydajności czynią ją niezawodnym wyborem dla aplikacji internetowych o dużym natężeniu ruchu.
 
 ## Wymagania wstępne
 - **Java Development Kit (JDK)** – wersja 8 lub nowsza.  
@@ -127,15 +132,14 @@ Dodaj bibliotekę viewer do swojego projektu Maven.
 Uzyskaj tymczasową licencję, aby odblokować wszystkie funkcje:
 
 - **Bezpłatna wersja próbna**: Pobierz najnowszą wersję z [GroupDocs Releases](https://releases.groupdocs.com/viewer/java/).  
-- **Tymczasowa licencja**: Zamów poprzez [GroupDocs Temporary License Page](https://purchase.groupdocs.com/temporary-license/).  
+- **Licencja tymczasowa**: Zamów poprzez [GroupDocs Temporary License Page](https://purchase.groupdocs.com/temporary-license/).  
 - **Zakup**: Kup pełną licencję na [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy).
 
 ## Jak konwertować Excel do HTML przy użyciu Javy
-`Viewer` jest główną klasą GroupDocs.Viewer, która ładuje dokument i renderuje go w żądanym formacie.  
-Aby skonwertować skoroszyt Excel do HTML za pomocą GroupDocs.Viewer dla Javy, utwórz instancję `Viewer` wskazującą na plik .xlsx, skonfiguruj `HtmlViewOptions` z `SpreadsheetOptions.setTextOverflowMode(TextOverflowMode.HIDE_TEXT)` i wywołaj `viewer.view(htmlOptions)`. Viewer wygeneruje strony HTML dla każdego arkusza, automatycznie stosując ustawienie ukrywania przepełnienia.
+`Viewer` to podstawowa klasa, która odczytuje dokument źródłowy i renderuje go do wybranego formatu. Utwórz instancję `Viewer` z ścieżką do pliku Excel, skonfiguruj `HtmlViewOptions`, aby ukrywać przepełnienie, i wywołaj `viewer.view(htmlOptions)`. Viewer wygeneruje jeden plik HTML na każdy arkusz, automatycznie stosując regułę `TextOverflowMode.HIDE_TEXT`. Możesz także określić własny folder wyjściowy i wzorzec nazewnictwa, aby uporządkować wygenerowane strony.
 
 ### Krok 1: określ katalog wyjściowy
-Określ, gdzie zostaną zapisane renderowane pliki HTML.
+Określ, gdzie zostaną zapisane renderowane pliki HTML. `Utils.getOutputDirectoryPath` zwraca ścieżkę do katalogu wyjściowego, tworząc go, jeśli nie istnieje.
 
 ```java
 Path outputDirectory = Utils.getOutputDirectoryPath("YOUR_OUTPUT_DIRECTORY");
@@ -150,23 +154,18 @@ Utwórz wzorzec nazewnictwa dla każdej wygenerowanej strony HTML.
 Path pageFilePathFormat = outputDirectory.resolve("page_{0}.html");
 ```
 
-*Wyjaśnienie*: `{0}` jest symbolem zastępczym, który viewer zamienia na numer strony, dając pliki takie jak `page_1.html`, `page_2.html` itp.
+*Wyjaśnienie*: `{0}` jest symbolem zastępczym, który viewer zamienia na numer strony, dając pliki takie jak `page_1.html`, `page_2.html` itd.
 
 ### Krok 3: skonfiguruj HtmlViewOptions
-`HtmlViewOptions` jest klasą konfiguracyjną definiującą, jak viewer renderuje dokumenty do HTML, w tym obsługę zasobów i opcje stylizacji.  
-Powiedz viewerowi, aby osadzał zasoby i ukrywał przepełniony tekst w komórkach.
+`HtmlViewOptions` to obiekt konfiguracyjny, który kontroluje, jak viewer renderuje dokumenty do HTML. `SpreadsheetOptions` dostarcza ustawienia renderowania specyficzne dla arkuszy kalkulacyjnych dla HtmlViewOptions. Enum `TextOverflowMode` definiuje, jak obsługiwane jest przepełnienie tekstu w komórkach podczas renderowania. *Wyjaśnienie*: `TextOverflowMode.HIDE_TEXT` jest kluczowym ustawieniem, które **zapobiega przepełnieniu w komórkach Excel** podczas procesu **renderowania Excel jako HTML**.
 
 ```java
 HtmlViewOptions viewOptions = HtmlViewOptions.forEmbeddedResources(pageFilePathFormat);
 viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT);
 ```
 
-*Wyjaśnienie*: `TextOverflowMode.HIDE_TEXT` jest kluczowym ustawieniem, które **zapobiega przepełnieniu w komórkach Excel** podczas procesu **renderowania Excel jako HTML**.
-
-### Krok 4: renderuj swój dokument
-Uruchom viewer z skonfigurowanymi opcjami.
-
-**Kotwica definicji:** `Viewer` jest podstawową klasą GroupDocs.Viewer, która odczytuje dokument źródłowy i generuje wyjście w żądanym formacie.  
+### Krok 4: renderuj dokument
+`Viewer` to podstawowa klasa GroupDocs.Viewer, która odczytuje dokument źródłowy i generuje wyjście w żądanym formacie. Uruchom viewer z skonfigurowanymi opcjami.
 
 ```java
 try (Viewer viewer = new Viewer(TestFiles.SAMPLE_XLSX_WITH_TEXT_OVERFLOW)) {
@@ -177,54 +176,52 @@ try (Viewer viewer = new Viewer(TestFiles.SAMPLE_XLSX_WITH_TEXT_OVERFLOW)) {
 *Wyjaśnienie*: Metoda `view` odczytuje przykładowy skoroszyt, stosuje regułę przepełnienia i zapisuje pliki HTML do wcześniej określonego folderu.
 
 ## Jak zapobiegać przepełnieniu tekstu w Excelu
-`HtmlViewOptions` jest obiektem konfiguracyjnym kontrolującym ustawienia renderowania HTML dla viewer.  
-`viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT)` musi być wywołane przed `viewer.view(...)`, aby zapewnić, że każdy arkusz respektuje regułę ukrywania przepełnienia. Możesz także ustawić tę flagę w poszczególnych obiektach `SpreadsheetOptions`, jeśli potrzebujesz kontroli na poziomie arkusza. Ta sama flaga `TextOverflowMode.HIDE_TEXT` działa na poziomie arkusza, dając precyzyjną kontrolę.
+`HtmlViewOptions` to obiekt konfiguracyjny, który kontroluje, jak viewer renderuje dokumenty do HTML. Ustaw `viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT)` przed wywołaniem `viewer.view(...)`, aby zapewnić, że każdy arkusz ukrywa przepełniony tekst w komórkach. Możesz także ustawić ten flag na poszczególnych obiektach `SpreadsheetOptions`, jeśli potrzebna jest kontrola na poziomie arkusza. Ten sam flag `TextOverflowMode.HIDE_TEXT` działa na poziomie arkusza, dając precyzyjną kontrolę.
 
 ## Jak renderować Excel jako HTML
-`HtmlViewOptions` jest klasą konfiguracyjną definiującą, jak viewer renderuje dokumenty do HTML, w tym obsługę zasobów i opcje stylizacji.  
-Użyj `HtmlViewOptions`, aby określić, czy zasoby są osadzone czy zewnętrzne, ustawić własny ciąg CSS za pomocą `setCustomCss` oraz dostosować rozdzielczość obrazu poprzez `setImageResolution`. Połącz te ustawienia z `TextOverflowMode.HIDE_TEXT`, aby uzyskać dopracowane wyjście HTML, które odpowiada wytycznym Twojej marki i zapewnia spójny styl na wszystkich stronach.
+Renderowanie Excel jako HTML przy użyciu GroupDocs.Viewer konwertuje każdy arkusz na osobną stronę HTML. Użyj `HtmlViewOptions`, aby osadzić zasoby, zastosować własny ciąg CSS i ustawić rozdzielczość obrazu. Połącz te ustawienia z `TextOverflowMode.HIDE_TEXT`, aby uzyskać dopracowany, spójny z marką HTML, który wyświetla się poprawnie we wszystkich przeglądarkach.
 
 ## Jak ukrywać przepełnienie w Excelu w dużych skoroszytach
-Renderuj każdy arkusz osobno, iterując po `viewer.getDocumentInfo().getPages()` i wywołując `viewer.view` dla każdej strony, a następnie przechowuj wyniki w pamięci podręcznej. To zmniejsza obciążenie pamięci i przyspiesza powtarzające się żądania tego samego skoroszytu. Zawsze zamykaj instancję `Viewer` przy użyciu try‑with‑resources, aby szybko zwolnić zasoby natywne.
+`Viewer` może renderować poszczególne arkusze kolejno, aby ograniczyć zużycie pamięci. Przejdź w pętli przez `viewer.getDocumentInfo().getPages()`, wywołaj `viewer.view` dla każdej strony z tymi samymi `HtmlViewOptions` i buforuj wygenerowany HTML. Użyj try‑with‑resources, aby szybko zamknąć instancję `Viewer`, utrzymując szczytowe zużycie pamięci poniżej 250 MB nawet dla skoroszytów z 300 arkuszami. To podejście arkusz po arkuszu przyspiesza również powtarzające się żądania tego samego skoroszytu.
 
 ## Typowe przypadki użycia i korzyści
 - **Portale internetowe** – Wyświetlaj tabele finansowe bez długich ciągów łamiących układ.  
-- **Dashboardy analizy danych** – Utrzymuj duże zestawy danych czytelne, ukrywając nadmiarowy tekst.  
-- **Raportowanie dla klientów** – Dostarczaj czyste, przyjazne dla drukarki raporty HTML.  
+- **Dashboardy analityki danych** – Utrzymaj duże zestawy danych czytelne, ukrywając nadmiarowy tekst.  
+- **Raportowanie dla klientów** – Dostarczaj czyste, przyjazne do drukowania raporty HTML.  
 
-Korzystając z **ukrywania przepełnienia tekstu w Excelu**, zapewniasz, że prezentacja wizualna pozostaje spójna we wszystkich przeglądarkach i urządzeniach.
+Korzystając z **hide text overflow Excel**, zapewniasz, że prezentacja wizualna pozostaje spójna we wszystkich przeglądarkach i urządzeniach.
 
 ## Rozważania dotyczące wydajności
 - **Zarządzanie pamięcią** – Zwolnij instancję `Viewer` niezwłocznie (jak pokazano przy użyciu try‑with‑resources).  
-- **Osadzone zasoby** – Osadzanie obrazów i stylów zmniejsza liczbę żądań HTTP, ale zwiększa rozmiar HTML; wybierz tryb odpowiadający Twoim ograniczeniom przepustowości.  
-- **Pamięć podręczna** – Przechowuj renderowane HTML dla często używanych skoroszytów, aby uniknąć ponownego przetwarzania.  
+- **Osadzone zasoby** – Osadzanie obrazów i stylów zmniejsza liczbę żądań HTTP, ale zwiększa rozmiar HTML; wybierz tryb pasujący do ograniczeń przepustowości.  
+- **Buforowanie** – Przechowuj renderowany HTML dla często używanych skoroszytów, aby uniknąć ponownego przetwarzania.  
 
-GroupDocs.Viewer przetwarza 300‑arkuszowy skoroszyt w mniej niż 12 sekund, utrzymując szczytowe zużycie pamięci poniżej 250 MB, dzięki architekturze strumieniowej.
+GroupDocs.Viewer przetwarza skoroszyt z 300 arkuszami w mniej niż 12 sekund, utrzymując szczytowe zużycie pamięci poniżej 250 MB, dzięki architekturze strumieniowej.
 
 ## Typowe problemy i rozwiązania
-- **Viewer nie zwalnia pamięci** – Upewnij się, że używasz wzorca try‑with‑resources; `Viewer` implementuje `AutoCloseable`.  
-- **Przepełnienie nadal się pojawia** – Sprawdź ponownie, czy `viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT);` jest wywoływane *przed* `viewer.view(viewOptions)`.  
-- **Brakujące style** – Jeśli przełączasz się z osadzonych na zewnętrzne zasoby, upewnij się, że Twoja strona HTML odwołuje się do wygenerowanego pliku CSS.
+- **Viewer nie zwalnia pamięci** – Sprawdź, czy używasz wzorca try‑with‑resources; `Viewer` implementuje `AutoCloseable`.  
+- **Przepełnienie nadal się pojawia** – Upewnij się, że `viewOptions.getSpreadsheetOptions().setTextOverflowMode(TextOverflowMode.HIDE_TEXT);` jest wywoływane *przed* `viewer.view(viewOptions)`.  
+- **Brak stylów** – Jeśli przełączasz się z osadzonych na zewnętrzne zasoby, upewnij się, że Twoja strona HTML odwołuje się do wygenerowanego pliku CSS.
 
 ## Najczęściej zadawane pytania
 
-**Q: Co to jest GroupDocs.Viewer dla Javy?**  
-A: To biblioteka Java, która renderuje ponad 100 formatów dokumentów — w tym Excel — do HTML, PDF, PNG i innych, bez potrzeby posiadania Microsoft Office na serwerze.
+**Q: Czym jest GroupDocs.Viewer dla Javy?**  
+A: To biblioteka Java, która renderuje ponad 100 formatów dokumentów — w tym Excel — do HTML, PDF, PNG i innych, bez potrzeby Microsoft Office na serwerze.
 
 **Q: Jak obsługiwać duże pliki Excel z przepełnieniem tekstu?**  
-A: Użyj `TextOverflowMode.HIDE_TEXT` jak pokazano oraz włącz pamięć podręczną lub przetwarzaj plik arkusz po arkuszu, aby utrzymać niskie zużycie pamięci.
+A: Użyj `TextOverflowMode.HIDE_TEXT` jak pokazano oraz włącz buforowanie lub przetwarzaj plik arkusz po arkuszu, aby utrzymać niskie zużycie pamięci.
 
-**Q: Czy mogę dalej dostosować wyjście HTML?**  
+**Q: Czy mogę dalej dostosować wyjściowy HTML?**  
 A: Tak. `HtmlViewOptions` oferuje wiele ustawień — takich jak własny CSS, obsługa obrazów i kontrola rozmiaru strony — dzięki czemu możesz dopasować HTML do swojej marki.
 
 **Q: Jakie są typowe pułapki przy używaniu tej funkcji?**  
 A: Zapomnienie o zwolnieniu instancji `Viewer` lub wywołanie ustawienia przepełnienia po `viewer.view` spowoduje wycieki pamięci lub nieskuteczne ukrywanie.
 
 **Q: Gdzie mogę uzyskać więcej pomocy lub przykładów?**  
-A: Odwiedź [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9) w celu uzyskania pomocy społeczności i oficjalnej dokumentacji.
+A: Odwiedź [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9) po pomoc społeczności i oficjalną dokumentację.
 
-## Podsumowanie
-Postępując zgodnie z powyższymi krokami, możesz **ukrywać przepełnienie tekstu w komórkach Excel** podczas **konwersji Excel do HTML** za pomocą GroupDocs.Viewer dla Javy. Ta prosta konfiguracja znacząco poprawia czytelność renderowanych arkuszy kalkulacyjnych i płynnie integruje się z rozwiązaniami raportowania opartymi na sieci.
+## Zakończenie
+Postępując zgodnie z powyższymi krokami, możesz **hide text overflow Excel** komórki podczas **konwersji Excel do HTML** przy użyciu GroupDocs.Viewer dla Javy. Ta prosta konfiguracja znacząco poprawia czytelność renderowanych arkuszy kalkulacyjnych i płynnie integruje się z rozwiązaniami raportowania opartymi na sieci.
 
 **Zasoby**  
 - **Dokumentacja:** [GroupDocs.Viewer Java Documentation](https://docs.groupdocs.com/viewer/java/)  
@@ -232,16 +229,18 @@ Postępując zgodnie z powyższymi krokami, możesz **ukrywać przepełnienie te
 - **Pobieranie:** [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/)  
 - **Zakup:** [Buy GroupDocs License](https://purchase.groupdocs.com/buy)  
 - **Bezpłatna wersja próbna:** [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/)  
-- **Tymczasowa licencja:** [Request Temporary License](https://purchase.groupdocs.com/temporary-license/)
+- **Licencja tymczasowa:** [Request Temporary License](https://purchase.groupdocs.com/temporary-license/)
 
 ---
 
-**Ostatnia aktualizacja:** 2026-09-05  
+**Ostatnia aktualizacja:** 2026-12-14  
 **Testowano z:** GroupDocs.Viewer 25.2 for Java  
 **Autor:** GroupDocs  
 
+---
+
 ## Powiązane samouczki
 
-- [Jak konwertować Excel do HTML i renderować ukryte wiersze i kolumny w Javie z GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
-- [excel do html java: Pomijanie renderowania pustych wierszy w GroupDocs.Viewer](/viewer/java/advanced-rendering/skip-rendering-empty-rows-java-groupdocs-viewer/)
+- [Jak konwertować Excel do HTML i renderować ukryte wiersze i kolumny w Javie przy użyciu GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
+- [excel to html java: Pomijanie renderowania pustych wierszy przy użyciu GroupDocs.Viewer](/viewer/java/advanced-rendering/skip-rendering-empty-rows-java-groupdocs-viewer/)
 - [Jak konwertować Excel do HTML, JPG, PNG i PDF przy użyciu GroupDocs.Viewer Java](/viewer/java/rendering-basics/groupdocs-viewer-java-excel-to-html-jpg-png-pdf/)
