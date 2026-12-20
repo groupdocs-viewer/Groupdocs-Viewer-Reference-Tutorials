@@ -1,7 +1,7 @@
 ---
-date: '2026-10-10'
-description: Naučte se, jak vytvořit HTML z PowerPointu pomocí GroupDocs Viewer for
-  Java, včetně konverze, licencování a možností vkládání.
+date: '2026-12-20'
+description: Naučte se, jak vytvořit html z powerpointu pomocí GroupDocs Viewer for
+  Java, zahrnující konverzi, licencování a možnosti vkládání.
 images:
 - /java/advanced-rendering/groupdocs-viewer-java-presentation-notes-rendering/og-image.png
 keywords:
@@ -10,16 +10,16 @@ keywords:
 - display powerpoint notes
 - embed resources html
 - render powerpoint in browser
-lastmod: '2026-10-10'
-og_description: Vytvořte HTML z PowerPointu pomocí GroupDocs Viewer for Java. Průvodce
+lastmod: '2026-12-20'
+og_description: Vytvořte html z powerpointu pomocí GroupDocs Viewer for Java. Průvodce
   krok za krokem ukazuje konverzi, vykreslování poznámek, licencování a vkládání HTML
   do webových stránek.
 og_image_alt: GroupDocs Viewer Java rendering PowerPoint slides with speaker notes
   to HTML
-og_title: Vytvořte HTML z PowerPointu pomocí GroupDocs Viewer for Java
+og_title: Vytvořte html z powerpointu pomocí GroupDocs Viewer for Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-10'
+  dateModified: '2026-12-20'
   description: Learn how to create html from powerpoint using GroupDocs Viewer for
     Java, covering conversion, licensing, and embedding options.
   headline: Create html from powerpoint with GroupDocs Viewer for Java
@@ -62,44 +62,47 @@ tags:
 - java presentation rendering
 - html conversion
 - create html from powerpoint
-title: Vytvořte HTML z PowerPointu pomocí GroupDocs Viewer for Java
+title: Vytvořte html z powerpointu pomocí GroupDocs Viewer for Java
 type: docs
 url: /cs/java/advanced-rendering/groupdocs-viewer-java-presentation-notes-rendering/
 weight: 1
 ---
 
-# Vytvořit html z powerpointu pomocí GroupDocs Viewer pro Java
+# Vytvořte HTML z PowerPointu pomocí GroupDocs Viewer pro Java
 
-V tomto tutoriálu se naučíte, jak **vytvořit html z powerpointu** pomocí GroupDocs Viewer pro Java. Převod souboru PPTX do HTML vám umožní okamžitě zobrazit snímky v libovolném moderním prohlížeči, což je ideální pro e‑learningové platformy, firemní výukové portály nebo systémy pro správu dokumentů, které potřebují web‑připravený náhled bez instalace Microsoft Office. Průvodce vás provede nastavením, licencováním, vykreslováním s poznámkami přednášejícího a vložením vygenerovaného HTML do webové stránky.
+V tomto tutoriálu se naučíte, jak **vytvořit html z powerpointu** pomocí GroupDocs Viewer pro Java. Převod souboru PPTX do HTML vám umožní okamžitě zobrazit snímky v libovolném moderním prohlížeči, což je ideální pro e‑learning platformy, korporátní výukové portály nebo systémy pro správu dokumentů, které potřebují web‑připravený náhled bez instalace Microsoft Office. GroupDocs Viewer podporuje **více než 50 vstupních a výstupních formátů**, takže se můžete spolehnout na jedinou knihovnu pro mnoho typů dokumentů. Průvodce vás provede nastavením, licencováním, vykreslováním s poznámkami přednášejícího a vložením vygenerovaného HTML do webové stránky.
 
-![Render Presentations with Notes with GroupDocs.Viewer for Java](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
+![Vykreslení prezentací s poznámkami pomocí GroupDocs.Viewer pro Java](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
 
 ## Rychlé odpovědi
-- **Může GroupDocs.Viewer převést PPTX na HTML?** Ano – it provides one‑step PPTX‑to‑HTML conversion and optional note rendering.  
-- **Potřebuji licenci pro produkční použití?** Je vyžadována platná licence GroupDocs Viewer pro komerční nasazení; zkušební licence přidávají vodoznaky.  
-- **Která verze Javy je vyžadována?** JDK 8 nebo vyšší je podporováno; JDK 11+ se doporučuje pro lepší výkon.  
-- **Jaké výstupní formáty jsou k dispozici?** HTML, PDF a formáty obrázků (PNG, JPEG) jsou podporovány přímo.  
-- **Je Maven jediný způsob, jak přidat knihovnu?** Maven je nejčastější, ale můžete také použít Gradle nebo ručně přidat soubory JAR.  
+- **Může GroupDocs.Viewer převést PPTX na HTML?** Ano – poskytuje jednorázovou konverzi PPTX‑to‑HTML a volitelné vykreslení poznámek.  
+- **Potřebuji licenci pro produkční použití?** Platná licence GroupDocs Viewer je vyžadována pro komerční nasazení; zkušební licence přidávají vodoznaky.  
+- **Jaká verze Javy je požadována?** JDK 8 nebo vyšší je podporováno; JDK 11+ se doporučuje pro lepší výkon.  
+- **Jaké výstupní formáty jsou k dispozici?** HTML, PDF a obrazové formáty (PNG, JPEG) jsou podporovány přímo.  
+- **Je Maven jediný způsob, jak přidat knihovnu?** Maven je nejčastější, ale můžete také použít Gradle nebo ručně přidat JAR soubory.  
 - **Jak mohu vložit vygenerované HTML do webové stránky?** Použijte `HtmlViewOptions.forEmbeddedResources()` k vytvoření samostatných HTML souborů a odkažte na první stránku (např. `page_0.html`) v `<iframe>` nebo `<div>`.
 
-## Co je převod PPTX na HTML?
-`convert pptx to html` je proces transformace souboru prezentace PowerPoint (PPTX) na sadu HTML stránek, které lze přímo vykreslit v webovém prohlížeči. Převod zachovává rozvržení snímků, obrázky, písma a volitelně poznámky přednášejícího, čímž eliminuje potřebu instalace Office na serveru. Tato technika umožňuje **zobrazit poznámky k powerpointu** vedle snímků a **vložit zdroje html** pro bezproblémovou integraci.
+## Co je převod pptx na html?
+Převod PPTX na HTML transformuje prezentaci PowerPointu na sadu web‑připravených HTML stránek, které zachovávají rozvržení snímků, obrázky, písma a volitelně poznámky přednášejícího, což umožňuje prohlížečům zobrazit obsah bez jakékoli instalace Office. Tento proces umožňuje **zobrazit poznámky PowerPointu** vedle snímků a **vložit zdroje html** pro bezproblémovou integraci.
 
-## Jak vytvořit html z powerpointu pomocí GroupDocs Viewer?
-PowerPoint převádíte na HTML načtením PPTX do instance `Viewer`, nastavením `HtmlViewOptions` pro vložení zdrojů a vykreslení poznámek a následným voláním metody view, která vygeneruje sérii HTML souborů. Celý pracovní postup se obvykle vejde do tří stručných řádků Java kódu, jakmile je knihovna přidána do vašeho projektu.
+## Jak vytvořit HTML z PowerPointu pomocí GroupDocs Viewer?
+Můžete vygenerovat HTML ze souboru PowerPoint ve třech stručných krocích, jakmile je knihovna přidána do vašeho projektu.  
+**Přímá odpověď:** Načtěte PPTX pomocí instance `Viewer`, nakonfigurujte `HtmlViewOptions` pro vložení zdrojů a vykreslení poznámek, poté zavolejte `viewer.view()` k vytvoření série samostatných HTML stránek. Tento přístup vyžaduje jen několik řádků Java kódu a funguje v jakémkoli server‑side prostředí.
 
-`Viewer` je jádrová třída GroupDocs Viewer, která načítá dokument a vykresluje jej do zvoleného výstupního formátu. `HtmlViewOptions` je konfigurační objekt, který řídí, jak je HTML vytvářeno, včetně toho, zda jsou zahrnuty poznámky přednášejícího a zda jsou všechny zdroje (obrázky, CSS, písma) vloženy přímo do HTML souborů.
+`Viewer` je hlavní třída, která otevírá dokument a řídí vykreslovací pipeline. Abstrahuje práci s formáty souborů, takže nemusíte mít nainstalovaný Microsoft Office.
 
-### Požadavky
+`HtmlViewOptions` je konfigurační objekt, který řídí, jak je HTML generováno, včetně toho, zda jsou zahrnuty poznámky přednášejícího a zda jsou všechny zdroje (obrázky, CSS, písma) vloženy přímo do HTML souborů.
+
+### Předpoklady
 - **Java Development Kit (JDK)** – verze 8 nebo novější.  
 - **IDE** – IntelliJ IDEA, Eclipse nebo jakýkoli Java‑kompatibilní editor.  
-- **Maven** – pro správu závislostí (Gradle také funguje).  
+- **Maven** – pro správu závislostí (Gradle funguje také).  
 - Základní znalost struktury Java projektů.
 
 ### Nastavení GroupDocs.Viewer pro Java
 
 #### Maven konfigurace
-Add the GroupDocs repository and dependency to your `pom.xml`:
+Přidejte repozitář GroupDocs a závislost do vašeho `pom.xml`:
 
 ```xml
 <repositories>
@@ -120,7 +123,7 @@ Add the GroupDocs repository and dependency to your `pom.xml`:
 ```
 
 #### Získání licence
-Získejte bezplatnou zkušební verzi nebo trvalou licenci z oficiálního obchodu. Bez platné licence může výstup obsahovat vodoznaky nebo být omezen na prvních několik snímků. Navštivte [GroupDocs Purchase](https://purchase.groupdocs.com/buy) pro možnosti licencování.
+Získejte bezplatnou zkušební verzi nebo trvalou licenci z oficiálního obchodu. Bez platné licence může výstup obsahovat vodoznaky nebo být omezen na první několik snímků. Navštivte [GroupDocs Purchase](https://purchase.groupdocs.com/buy) pro možnosti licencování.
 
 ```java
 import com.groupdocs.viewer.Viewer;
@@ -137,10 +140,10 @@ Licencování GroupDocs Viewer určuje, které funkce jsou odemčeny. Instance b
 ## Průvodce implementací
 
 ### Funkce: vykreslit prezentaci s poznámkami
-Tato sekce demonstruje vykreslení souboru PPTX do HTML s zahrnutím poznámek přednášejícího, což je nezbytné pro scénáře **render powerpoint in browser**, kde komentář prezentujícího musí být součástí snímků.
+Tato sekce ukazuje, jak vykreslit soubor PPTX do HTML a zahrnout poznámky přednášejícího, což je nezbytné pro **render powerpoint in browser** scénáře, kde musí komentář prezentujícího cestovat spolu se snímky.
 
 #### Krok 1: definovat výstupní adresář a formát souboru
-Set the folder where the generated HTML pages will be saved:
+Nastavte složku, kam budou uloženy vygenerované HTML stránky:
 
 ```java
 import java.nio.file.Path;
@@ -151,7 +154,7 @@ Path pageFilePathFormat = YOUR_OUTPUT_DIRECTORY.resolve("page_{0}.html");
 ```
 
 #### Krok 2: nakonfigurovat možnosti zobrazení
-`HtmlViewOptions` configures HTML rendering options such as resource embedding and note inclusion. Create view options that embed resources and enable note rendering:
+`HtmlViewOptions` konfiguruje možnosti vykreslování HTML, jako je vložení zdrojů a zahrnutí poznámek. Vytvořte možnosti zobrazení, které vloží zdroje a povolí vykreslení poznámek:
 
 ```java
 import com.groupdocs.viewer.options.HtmlViewOptions;
@@ -163,7 +166,7 @@ viewOptions.setRenderNotes(true); // Enable note rendering
 > **Tip:** `forEmbeddedResources` vytváří samostatné HTML, což usnadňuje nasazení na webové servery.
 
 #### Krok 3: načíst a vykreslit dokument
-Finally, render the PPTX file using the configured options:
+Nakonec vykreslete soubor PPTX pomocí nakonfigurovaných možností:
 
 ```java
 try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_WITH_NOTES"))) {
@@ -174,59 +177,59 @@ try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_
 
 **Tip pro řešení problémů:** Ověřte, že cesta ke zdrojovému souboru existuje a je čitelná. Chybějící soubor vyvolá `FileNotFoundException`.
 
-## Java převod prezentace web: vložení výsledku
-HTML soubory vygenerované výše uvedeným kódem lze naservírovat přímo z vaší webové aplikace. Protože jsou zdroje vloženy, stačí zkopírovat výstupní složku do adresáře statického obsahu a odkazovat na první soubor `page_0.html` v `<iframe>` nebo běžném `<div>`.
+## Java konverze prezentace web: vložení výsledku
+HTML soubory vygenerované výše uvedeným kódem mohou být servírovány přímo z vaší webové aplikace. Protože jsou zdroje vloženy, stačí zkopírovat výstupní složku do adresáře statického obsahu a odkazovat na první soubor `page_0.html` v `<iframe>` nebo běžném `<div>`.
 
 ## Praktické aplikace
-- **Online learning platforms** – Zobrazte přednáškové snímky spolu s poznámkami instruktora pro bohatší učební zážitek.  
-- **Corporate training modules** – Vložte komentáře školitele vedle každého snímku pro samostatně řízené kurzy.  
-- **Document management systems** – Poskytněte okamžité web‑připravené náhledy prezentací při zachování všech anotací.
+- **Online vzdělávací platformy** – Zobrazte přednáškové snímky spolu s poznámkami instruktora pro bohatší učební zážitek.  
+- **Korporátní výukové moduly** – Vložte komentář školitele vedle každého snímku pro samostatně řízené kurzy.  
+- **Systémy pro správu dokumentů** – Poskytněte okamžité web‑připravené náhledy prezentací při zachování všech anotací.
 
 ## Úvahy o výkonu
 - Použijte **try‑with‑resources** k automatickému uzavření instance `Viewer` a uvolnění paměti.  
-- Kešujte vykreslené HTML pro často přistupované prezentace, aby se snížilo zatížení CPU.  
-- Sledujte využití haldy JVM při zpracování velkých PPTX souborů; zvětšete velikost haldy, pokud narazíte na `OutOfMemoryError`.  
-- GroupDocs Viewer dokáže zpracovat **100‑stránkové prezentace za méně než 2 sekundy** na typickém 4‑jádrovém serveru, což dokazuje jeho vhodnost pro prostředí s vysokým propustností.
+- Kešujte vykreslené HTML pro často přistupované prezentace, aby se snížila zátěž CPU.  
+- Sledujte využití haldy JVM při zpracování velkých souborů PPTX; zvětšte velikost haldy, pokud narazíte na `OutOfMemoryError`.  
+- GroupDocs Viewer může zpracovat **100‑stránkové prezentace za méně než 2 sekundy** na typickém 4‑jádrovém serveru, což dokazuje jeho vhodnost pro prostředí s vysokou propustností.
 
 ## Časté problémy a řešení
 | Problém | Řešení |
 |-------|----------|
-| **Poznámky se nezobrazují** | Ujistěte se, že `viewOptions.setRenderNotes(true)` je zavoláno před vykreslením. |
+| **Poznámky se nezobrazují** | Ujistěte se, že `viewOptions.setRenderNotes(true)` je voláno před vykreslením. |
 | **Pomalé vykreslování u velkých souborů** | Povolte kešování a vykreslujte stránky na požádání místo najednou. |
-| **Chyby cesty k souboru** | Použijte `Paths.get(...)` a dvakrát zkontrolujte relativní a absolutní cesty. |
+| **Chyby cesty k souboru** | Použijte `Paths.get(...)` a dvakrát zkontrolujte relativní vs. absolutní cesty. |
 
 ## Často kladené otázky
 
-**Q: Mohu pomocí GroupDocs Viewer Java vykreslovat PDF dokumenty s poznámkami?**  
+**Q: Mohu pomocí GroupDocs Viewer Java vykreslit PDF dokumenty s poznámkami?**  
 A: Ano – stejná API `HtmlViewOptions` může vykreslovat PDF s vloženými anotacemi.
 
 **Q: Je GroupDocs Viewer kompatibilní se staršími verzemi Javy?**  
-A: Oficiální podpora začíná od JDK 8; starší verze mohou postrádat novější funkce vykreslování.
+A: Oficiální podpora začíná u JDK 8; starší verze mohou postrádat novější funkce vykreslování.
 
 **Q: Jak mám zacházet s velmi velkými soubory prezentací?**  
-A: Vykreslete každý snímek samostatně, znovu použijte jedinou instanci `HtmlViewOptions` a kešujte HTML, aby byl nízký odběr paměti.
+A: Vykreslujte každý snímek samostatně, znovu použijte jedinou instanci `HtmlViewOptions` a kešujte HTML, aby byl paměťový odběr nízký.
 
-**Q: Jaké licenční možnosti jsou k dispozici pro GroupDocs Viewer?**  
-A: Možnosti zahrnují bezplatné zkušební verze, dočasné evaluační licence a plné licence pro produkci. Podrobnosti najdete na stránce s licencováním.
+**Q: Jaké licenční možnosti jsou pro GroupDocs Viewer k dispozici?**  
+A: Možnosti zahrnují bezplatné zkušební verze, dočasné evaluační licence a plně placené licence pro produkci. Viz stránka s licencováním pro podrobnosti.
 
-**Q: Kde mohu najít pokročilejší příklady použití?**  
-A: Navštivte [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) pro podrobnou dokumentaci a ukázkové kódy.
+**Q: Kde najdu pokročilejší příklady použití?**  
+A: Navštivte [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) pro podrobnou dokumentaci a ukázky kódu.
 
 ## Zdroje
-- **Documentation**: Prozkoumejte komplexní průvodce na [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/).  
-- **API reference**: Podrobné informace o API jsou k dispozici na [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/).  
-- **Download**: Získejte nejnovější verze z [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/).  
-- **Purchase and trial**: Zjistěte více o licencování na [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) nebo zahajte bezplatnou zkušební verzi na [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/).  
-- **Support**: Pro dotazy navštivte [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9).
+- **Dokumentace**: Prozkoumejte podrobné průvodce na [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/).  
+- **API reference**: Detailní informace o API jsou k dispozici na [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/).  
+- **Download**: Získejte nejnovější vydání z [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/).  
+- **Purchase and trial**: Zjistěte více o licencování na [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) nebo začněte bezplatnou zkušební verzi na [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/).  
+- **Support**: Pro otázky navštivte [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9).
 
 ## Související tutoriály
 
-- [GroupDocs Viewer Java tutoriál – převod Wordu do HTML a vykreslení dokumentů s komentáři](/viewer/java/advanced-rendering/mastering-document-rendering-comments-groupdocs-viewer-java/)
-- [Jak převést Excel do HTML a vykreslit skryté řádky a sloupce v Javě pomocí GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
+- [GroupDocs Viewer Java Tutoriál - Převod Wordu na HTML a vykreslení dokumentů s komentáři](/viewer/java/advanced-rendering/mastering-document-rendering-comments-groupdocs-viewer-java/)
+- [Jak převést Excel na HTML a vykreslit skryté řádky a sloupce v Javě s GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
 - [Jak vykreslit soubory MS Project jako HTML, JPG, PNG a PDF s poznámkami pomocí GroupDocs.Viewer pro Java](/viewer/java/rendering-basics/render-ms-project-html-jpg-png-pdf-notes-groupdocs-java/)
 
 ---
 
-**Poslední aktualizace:** 2026-10-10  
+**Poslední aktualizace:** 2026-12-20  
 **Testováno s:** GroupDocs.Viewer 25.2  
 **Autor:** GroupDocs

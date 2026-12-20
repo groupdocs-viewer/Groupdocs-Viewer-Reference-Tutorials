@@ -1,5 +1,5 @@
 ---
-date: '2026-10-10'
+date: '2026-12-20'
 description: Aprenda cómo crear html a partir de powerpoint usando GroupDocs Viewer
   for Java, cubriendo conversion, licensing y opciones de embedding.
 images:
@@ -10,7 +10,7 @@ keywords:
 - display powerpoint notes
 - embed resources html
 - render powerpoint in browser
-lastmod: '2026-10-10'
+lastmod: '2026-12-20'
 og_description: Crear html a partir de powerpoint con GroupDocs Viewer for Java. Guía
   paso a paso muestra conversion, note rendering, licensing y embedding HTML en páginas
   web.
@@ -19,7 +19,7 @@ og_image_alt: GroupDocs Viewer Java rendering PowerPoint slides with speaker not
 og_title: Crear html a partir de powerpoint con GroupDocs Viewer for Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-10'
+  dateModified: '2026-12-20'
   description: Learn how to create html from powerpoint using GroupDocs Viewer for
     Java, covering conversion, licensing, and embedding options.
   headline: Create html from powerpoint with GroupDocs Viewer for Java
@@ -68,9 +68,9 @@ url: /es/java/advanced-rendering/groupdocs-viewer-java-presentation-notes-render
 weight: 1
 ---
 
-# Crear HTML desde PowerPoint con GroupDocs Viewer para Java
+# Crear html desde PowerPoint con GroupDocs Viewer para Java
 
-En este tutorial aprenderás a **crear HTML desde PowerPoint** usando GroupDocs Viewer para Java. Convertir un archivo PPTX a HTML te permite mostrar las diapositivas instantáneamente en cualquier navegador moderno, lo que es perfecto para plataformas de e‑learning, portales de capacitación corporativa o sistemas de gestión de documentos que necesitan una vista previa web sin instalar Microsoft Office. La guía te lleva a través de la configuración, la licencia, la renderización con notas del presentador y la inserción del HTML generado en una página web.
+En este tutorial aprenderás a **crear html desde PowerPoint** usando GroupDocs Viewer para Java. Convertir un archivo PPTX a HTML te permite mostrar las diapositivas al instante en cualquier navegador moderno, lo que es perfecto para plataformas de e‑learning, portales de capacitación corporativa o sistemas de gestión documental que necesitan una vista previa web sin instalar Microsoft Office. GroupDocs Viewer admite **más de 50 formatos de entrada y salida**, por lo que puedes confiar en una única biblioteca para muchos tipos de documentos. La guía te lleva paso a paso por la configuración, licenciamiento, renderizado con notas del presentador y la inserción del HTML generado en una página web.
 
 ![Renderizar presentaciones con notas con GroupDocs.Viewer para Java](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
 
@@ -80,15 +80,18 @@ En este tutorial aprenderás a **crear HTML desde PowerPoint** usando GroupDocs 
 - **¿Qué versión de Java se requiere?** Se admite JDK 8 o superior; se recomienda JDK 11+ para un mejor rendimiento.  
 - **¿Qué formatos de salida están disponibles?** HTML, PDF y formatos de imagen (PNG, JPEG) son compatibles de forma nativa.  
 - **¿Es Maven la única forma de agregar la biblioteca?** Maven es la más común, pero también puedes usar Gradle o agregar manualmente los archivos JAR.  
-- **¿Cómo puedo incrustar el HTML generado en una página web?** Usa `HtmlViewOptions.forEmbeddedResources()` para crear HTML autocontenida y referencia la primera página (p.ej., `page_0.html`) en un `<iframe>` o `<div>`.
+- **¿Cómo puedo incrustar el HTML generado en una página web?** Usa `HtmlViewOptions.forEmbeddedResources()` para crear archivos HTML autocontenidos y referencia la primera página (p. ej., `page_0.html`) en un `<iframe>` o `<div>`.
 
-## Qué es convertir pptx a html?
-`convert pptx to html` es el proceso de transformar un archivo de presentación PowerPoint (PPTX) en un conjunto de páginas HTML que pueden renderizarse directamente en un navegador web. La conversión conserva los diseños de diapositivas, imágenes, fuentes y, opcionalmente, notas del presentador, eliminando la necesidad de instalaciones de Office en el servidor. Esta técnica permite **mostrar notas de PowerPoint** junto a las diapositivas y **incrustar recursos HTML** para una integración fluida.
+## ¿Qué es convertir PPTX a HTML?
+Convertir PPTX a HTML transforma una presentación de PowerPoint en un conjunto de páginas web listas para usar que conservan el diseño de las diapositivas, imágenes, fuentes y, opcionalmente, notas del presentador, permitiendo que los navegadores rendericen el contenido sin necesidad de instalar Office. Este proceso permite **mostrar notas de PowerPoint** junto a las diapositivas y **incrustar recursos HTML** para una integración sin problemas.
 
-## Cómo crear HTML desde PowerPoint con GroupDocs Viewer
-Conviertes PowerPoint a HTML cargando el PPTX en una instancia de `Viewer`, configurando `HtmlViewOptions` para incrustar recursos y renderizar notas, y luego llamando al método de vista para generar una serie de archivos HTML. Todo el flujo de trabajo normalmente cabe en tres líneas concisas de código Java una vez que la biblioteca se agrega a tu proyecto.
+## Cómo crear html desde PowerPoint con GroupDocs Viewer?
+Puedes generar HTML a partir de un archivo PowerPoint en tres pasos concisos una vez que la biblioteca está añadida a tu proyecto.  
+**Respuesta directa:** Carga el PPTX con una instancia de `Viewer`, configura `HtmlViewOptions` para incrustar recursos y renderizar notas, luego llama a `viewer.view()` para producir una serie de páginas HTML autocontenidas. Este enfoque requiere solo unas pocas líneas de código Java y funciona en cualquier entorno del lado del servidor.
 
-`Viewer` es la clase central de GroupDocs Viewer que carga un documento y lo renderiza al formato de salida elegido. `HtmlViewOptions` es el objeto de configuración que controla cómo se produce el HTML, incluyendo si se incluyen notas del presentador y si todos los recursos (imágenes, CSS, fuentes) se incrustan directamente en los archivos HTML.
+`Viewer` es la clase central que abre un documento y dirige la canalización de renderizado. Abstrae el manejo de formatos de archivo para que no necesites Microsoft Office instalado.
+
+`HtmlViewOptions` es el objeto de configuración que controla cómo se produce el HTML, incluyendo si se incluyen notas del presentador y si todos los recursos (imágenes, CSS, fuentes) se incrustan directamente en los archivos HTML.
 
 ### Requisitos previos
 - **Java Development Kit (JDK)** – versión 8 o más reciente.  
@@ -99,7 +102,7 @@ Conviertes PowerPoint a HTML cargando el PPTX en una instancia de `Viewer`, conf
 ### Configuración de GroupDocs.Viewer para Java
 
 #### Configuración de Maven
-Agrega el repositorio de GroupDocs y la dependencia a tu `pom.xml`:
+Agrega el repositorio y la dependencia de GroupDocs a tu `pom.xml`:
 
 ```xml
 <repositories>
@@ -120,7 +123,7 @@ Agrega el repositorio de GroupDocs y la dependencia a tu `pom.xml`:
 ```
 
 #### Obtención de licencia
-Obtén una prueba gratuita o una licencia permanente en la tienda oficial. Sin una licencia válida, la salida puede contener marcas de agua o estar limitada a las primeras diapositivas. Visita [GroupDocs Purchase](https://purchase.groupdocs.com/buy) para opciones de licencia.
+Obtén una prueba gratuita o una licencia permanente en la tienda oficial. Sin una licencia válida, la salida puede contener marcas de agua o estar limitada a las primeras diapositivas. Visita [Compra de GroupDocs](https://purchase.groupdocs.com/buy) para opciones de licenciamiento.
 
 ```java
 import com.groupdocs.viewer.Viewer;
@@ -131,12 +134,12 @@ try (Viewer viewer = new Viewer("path/to/your/document.pptx")) {
 }
 ```
 
-## Comprensión de la licencia de GroupDocs Viewer para Java
-La licencia de GroupDocs Viewer determina qué funciones se desbloquean. Una instancia sin licencia insertará una marca de agua “Powered by GroupDocs” en cada página renderizada y restringirá el procesamiento por lotes. Carga tu archivo de licencia al inicio de la aplicación para evitar estas limitaciones.
+## Comprensión del licenciamiento de GroupDocs Viewer para Java
+El licenciamiento de GroupDocs Viewer determina qué funciones están desbloqueadas. Una instancia sin licencia insertará una marca de agua “Powered by GroupDocs” en cada página renderizada y restringirá el procesamiento por lotes. Carga tu archivo de licencia al inicio de la aplicación para evitar estas limitaciones.
 
 ## Guía de implementación
 
-### Funcionalidad: renderizar una presentación con notas
+### Función: renderizar una presentación con notas
 Esta sección muestra cómo renderizar un archivo PPTX a HTML incluyendo notas del presentador, lo cual es esencial para escenarios de **renderizar PowerPoint en el navegador** donde el comentario del presentador debe acompañar a las diapositivas.
 
 #### Paso 1: definir el directorio de salida y el formato de archivo
@@ -150,7 +153,7 @@ Path YOUR_DOCUMENT_DIRECTORY = Paths.get("YOUR_DOCUMENT_DIRECTORY");
 Path pageFilePathFormat = YOUR_OUTPUT_DIRECTORY.resolve("page_{0}.html");
 ```
 
-#### Paso 2: configurar las opciones de vista
+#### Paso 2: configurar opciones de vista
 `HtmlViewOptions` configura las opciones de renderizado HTML, como la incrustación de recursos y la inclusión de notas. Crea opciones de vista que incrusten recursos y habiliten el renderizado de notas:
 
 ```java
@@ -160,7 +163,7 @@ HtmlViewOptions viewOptions = HtmlViewOptions.forEmbeddedResources(pageFilePathF
 viewOptions.setRenderNotes(true); // Enable note rendering
 ```
 
-> **Consejo profesional:** `forEmbeddedResources` produce HTML autocontenida, lo que simplifica el despliegue en servidores web.
+> **Consejo profesional:** `forEmbeddedResources` produce HTML autocontenido, lo que simplifica el despliegue en servidores web.
 
 #### Paso 3: cargar y renderizar el documento
 Finalmente, renderiza el archivo PPTX usando las opciones configuradas:
@@ -172,28 +175,28 @@ try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_
 }
 ```
 
-**Consejo de solución:** Verifica que la ruta del archivo fuente exista y sea legible. Un archivo faltante genera `FileNotFoundException`.
+**Consejo de solución de problemas:** Verifica que la ruta del archivo fuente exista y sea legible. Un archivo faltante genera `FileNotFoundException`.
 
-## Conversión de presentaciones Java para web: incrustar el resultado
+## Conversión de presentaciones Java a web: incrustar el resultado
 Los archivos HTML generados por el código anterior pueden servirse directamente desde tu aplicación web. Como los recursos están incrustados, solo necesitas copiar la carpeta de salida a tu directorio de contenido estático y referenciar el primer archivo `page_0.html` en un `<iframe>` o en un `<div>` regular.
 
 ## Aplicaciones prácticas
-- **Plataformas de aprendizaje en línea** – Muestra diapositivas de la conferencia junto con notas del instructor para una experiencia de aprendizaje más rica.  
-- **Módulos de capacitación corporativa** – Incrusta los comentarios del formador junto a cada diapositiva para cursos autodidactas.  
-- **Sistemas de gestión documental** – Proporciona vistas previas web instantáneas de presentaciones mientras se conservan todas las anotaciones.
+- **Plataformas de aprendizaje en línea** – Mostrar diapositivas de la clase junto con notas del instructor para una experiencia de aprendizaje más rica.  
+- **Módulos de capacitación corporativa** – Incrustar el comentario del formador junto a cada diapositiva para cursos autodidactas.  
+- **Sistemas de gestión documental** – Proveer vistas previas web instantáneas de presentaciones mientras se conservan todas las anotaciones.
 
 ## Consideraciones de rendimiento
-- Usa **try‑with‑resources** para cerrar automáticamente la instancia `Viewer` y liberar memoria.  
-- Cachea el HTML renderizado para presentaciones accedidas con frecuencia para reducir la carga de CPU.  
-- Monitorea el uso del heap de la JVM al procesar archivos PPTX grandes; aumenta el tamaño del heap si encuentras `OutOfMemoryError`.  
+- Usa **try‑with‑resources** para cerrar automáticamente la instancia de `Viewer` y liberar memoria.  
+- Cachea el HTML renderizado para presentaciones de acceso frecuente y reducir la carga de CPU.  
+- Monitorea el uso de heap de la JVM al procesar archivos PPTX grandes; aumenta el tamaño del heap si encuentras `OutOfMemoryError`.  
 - GroupDocs Viewer puede procesar **presentaciones de 100 páginas en menos de 2 segundos** en un servidor típico de 4 núcleos, demostrando su idoneidad para entornos de alto rendimiento.
 
 ## Problemas comunes y soluciones
 | Problema | Solución |
 |----------|----------|
-| **Notas no aparecen** | Asegúrate de que `viewOptions.setRenderNotes(true)` se llame antes de renderizar. |
+| **Las notas no aparecen** | Asegúrate de que `viewOptions.setRenderNotes(true)` se llame antes de renderizar. |
 | **Renderizado lento en archivos grandes** | Habilita el caché y renderiza las páginas bajo demanda en lugar de todas a la vez. |
-| **Errores de ruta de archivo** | Usa `Paths.get(...)` y verifica doblemente las rutas relativas vs. absolutas. |
+| **Errores de ruta de archivo** | Usa `Paths.get(...)` y verifica cuidadosamente rutas relativas vs. absolutas. |
 
 ## Preguntas frecuentes
 
@@ -201,31 +204,32 @@ Los archivos HTML generados por el código anterior pueden servirse directamente
 R: Sí – la misma API `HtmlViewOptions` puede renderizar PDFs con anotaciones incrustadas.
 
 **P: ¿Es GroupDocs Viewer compatible con versiones antiguas de Java?**  
-R: El soporte oficial comienza en JDK 8; versiones más antiguas pueden carecer de funciones de renderizado más recientes.
+R: El soporte oficial comienza en JDK 8; versiones anteriores pueden carecer de funciones de renderizado más recientes.
 
 **P: ¿Cómo debo manejar archivos de presentación muy grandes?**  
 R: Renderiza cada diapositiva individualmente, reutiliza una única instancia de `HtmlViewOptions` y cachea el HTML para mantener bajo el uso de memoria.
 
-**P: ¿Qué opciones de licencia están disponibles para GroupDocs Viewer?**  
-R: Las opciones incluyen pruebas gratuitas, licencias de evaluación temporales y licencias de compra completa para producción. Consulta la página de licencias para más detalles.
+**P: ¿Qué opciones de licenciamiento están disponibles para GroupDocs Viewer?**  
+R: Las opciones incluyen pruebas gratuitas, licencias de evaluación temporales y licencias de compra completa para producción. Consulta la página de licenciamiento para más detalles.
 
 **P: ¿Dónde puedo encontrar ejemplos de uso más avanzados?**  
-R: Visita la [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) para documentación detallada y ejemplos de código.
+R: Visita la [Referencia de la API de GroupDocs](https://reference.groupdocs.com/viewer/java/) para documentación detallada y ejemplos de código.
 
 ## Recursos
-- **Documentación**: Explora guías completas en [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/).  
-- **Referencia de API**: Información detallada de la API disponible en [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/).  
-- **Descarga**: Obtén las últimas versiones en [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/).  
-- **Compra y prueba**: Conoce las licencias en la [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) o inicia una prueba gratuita en [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/).  
-- **Soporte**: Para preguntas, visita el [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9).
+- **Documentación**: Explora guías completas en [Documentación de GroupDocs](https://docs.groupdocs.com/viewer/java/).  
+- **Referencia de API**: Información detallada de la API está disponible en [Referencia de la API de GroupDocs](https://reference.groupdocs.com/viewer/java/).  
+- **Descargas**: Obtén las últimas versiones en [Descargas de GroupDocs](https://releases.groupdocs.com/viewer/java/).  
+- **Compra y prueba**: Conoce las opciones de licenciamiento en la [Página de compra de GroupDocs](https://purchase.groupdocs.com/buy) o inicia una prueba gratuita en [Prueba gratuita de GroupDocs](https://releases.groupdocs.com/viewer/java/).  
+- **Soporte**: Para preguntas, visita el [Foro de soporte de GroupDocs](https://forum.groupdocs.com/c/viewer/9).
 
 ## Tutoriales relacionados
+
 - [Tutorial de GroupDocs Viewer Java - Convertir Word a HTML y Renderizar Documentos con Comentarios](/viewer/java/advanced-rendering/mastering-document-rendering-comments-groupdocs-viewer-java/)
-- [Cómo Convertir Excel a HTML y Renderizar Filas y Columnas Ocultas en Java con GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
-- [Cómo Renderizar Archivos MS Project como HTML, JPG, PNG y PDF con Notas Usando GroupDocs.Viewer para Java](/viewer/java/rendering-basics/render-ms-project-html-jpg-png-pdf-notes-groupdocs-java/)
+- [Cómo convertir Excel a HTML y renderizar filas y columnas ocultas en Java con GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
+- [Cómo renderizar archivos de MS Project como HTML, JPG, PNG y PDF con notas usando GroupDocs.Viewer para Java](/viewer/java/rendering-basics/render-ms-project-html-jpg-png-pdf-notes-groupdocs-java/)
 
 ---
 
-**Última actualización:** 2026-10-10  
+**Última actualización:** 2026-12-20  
 **Probado con:** GroupDocs.Viewer 25.2  
 **Autor:** GroupDocs

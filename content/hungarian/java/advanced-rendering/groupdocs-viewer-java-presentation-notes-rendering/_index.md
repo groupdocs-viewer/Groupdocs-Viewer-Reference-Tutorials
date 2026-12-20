@@ -1,7 +1,7 @@
 ---
-date: '2026-10-10'
+date: '2026-12-20'
 description: Ismerje meg, hogyan hozhat létre HTML-t PowerPoint-ból a GroupDocs Viewer
-  for Java használatával, beleértve a konverziót, a licencelést és a beágyazási lehetőségeket.
+  for Java használatával, a konverziót, licencelést és beágyazási lehetőségeket bemutatva.
 images:
 - /java/advanced-rendering/groupdocs-viewer-java-presentation-notes-rendering/og-image.png
 keywords:
@@ -10,16 +10,16 @@ keywords:
 - display powerpoint notes
 - embed resources html
 - render powerpoint in browser
-lastmod: '2026-10-10'
+lastmod: '2026-12-20'
 og_description: HTML létrehozása PowerPoint-ból a GroupDocs Viewer for Java segítségével.
-  Lépésről‑lépésre útmutató mutatja a konverziót, a jegyzetmegjelenítést, a licencelést
-  és a HTML beágyazását weboldalakba.
+  Lépésről‑lépésre útmutató a konverziót, jegyzetmegjelenítést, licencelést és a HTML
+  weboldalakba történő beágyazását mutatja be.
 og_image_alt: GroupDocs Viewer Java rendering PowerPoint slides with speaker notes
   to HTML
 og_title: HTML létrehozása PowerPoint-ból a GroupDocs Viewer for Java segítségével
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-10'
+  dateModified: '2026-12-20'
   description: Learn how to create html from powerpoint using GroupDocs Viewer for
     Java, covering conversion, licensing, and embedding options.
   headline: Create html from powerpoint with GroupDocs Viewer for Java
@@ -70,36 +70,39 @@ weight: 1
 
 # HTML létrehozása PowerPointból a GroupDocs Viewer for Java segítségével
 
-Ebben az oktatóanyagról megtanulja, hogyan **HTML-t hozzon létre PowerPointból** a GroupDocs Viewer for Java használatával. Egy PPTX fájl HTML-re konvertálása lehetővé teszi a diák azonnali megjelenítését bármely modern böngészőben, ami tökéletes e‑learning platformok, vállalati képzési portálok vagy dokumentumkezelő rendszerek számára, amelyeknek web‑kész előnézetre van szükségük a Microsoft Office telepítése nélkül. A útmutató végigvezet a beállításon, licencelésen, jegyzetekkel való renderelésen és a generált HTML egy weboldalba ágyazásán.
+In this tutorial you’ll learn how to **HTML létrehozása PowerPointból** using GroupDocs Viewer for Java. Converting a PPTX file to HTML lets you display slides instantly in any modern browser, which is perfect for e‑learning platforms, corporate training portals, or document‑management systems that need a web‑ready preview without installing Microsoft Office. GroupDocs Viewer supports **50+ input and output formats**, so you can rely on a single library for many document types. The guide walks you through setup, licensing, rendering with speaker notes, and embedding the generated HTML into a web page.
 
-![Render Presentations with Notes with GroupDocs.Viewer for Java](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
+![Prezentációk megjelenítése jegyzetekkel a GroupDocs.Viewer for Java segítségével](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
 
 ## Gyors válaszok
-- **Átalakíthatja a GroupDocs.Viewer a PPTX-et HTML-re?** Igen – egylépéses PPTX‑to‑HTML konverziót és opcionális jegyzetmegjelenítést biztosít.  
-- **Szükségem van licencre a termeléshez?** Egy érvényes GroupDocs Viewer licenc szükséges a kereskedelmi telepítésekhez; a próbaverziók vízjelet adnak hozzá.  
+- **A GroupDocs.Viewer képes PPTX‑t HTML‑re konvertálni?** Igen – egy lépéses PPTX‑to‑HTML konverziót és opcionális jegyzetmegjelenítést biztosít.  
+- **Szükségem van licencre a termelésben való használathoz?** Érvényes GroupDocs Viewer licenc szükséges a kereskedelmi telepítésekhez; a próbaverzió licenc vízjeleket ad hozzá.  
 - **Melyik Java verzió szükséges?** JDK 8 vagy újabb támogatott; JDK 11+ ajánlott a jobb teljesítmény érdekében.  
 - **Milyen kimeneti formátumok érhetők el?** HTML, PDF és képfájl formátumok (PNG, JPEG) támogatottak alapból.  
-- **Csak Maven használható a könyvtár hozzáadásához?** A Maven a leggyakoribb, de használhat Gradle‑t vagy manuálisan is hozzáadhatja a JAR fájlokat.  
-- **Hogyan ágyazhatom be a generált HTML-t egy weboldalba?** Használja a `HtmlViewOptions.forEmbeddedResources()` metódust önálló HTML fájlok létrehozásához, és hivatkozzon az első oldalra (pl. `page_0.html`) egy `<iframe>`‑ben vagy `<div>`‑ben.
+- **A Maven az egyetlen módja a könyvtár hozzáadásának?** A Maven a leggyakoribb, de használhat Gradle‑t vagy manuálisan is hozzáadhatja a JAR fájlokat.  
+- **Hogyan ágyazhatom be a generált HTML‑t egy weboldalba?** Használja a `HtmlViewOptions.forEmbeddedResources()`‑t önálló HTML fájlok létrehozásához, és hivatkozzon az első oldalra (pl. `page_0.html`) egy `<iframe>`‑ben vagy `<div>`‑ben.
 
-## Mi az a PPTX HTML-re konvertálása?
-`convert pptx to html` a folyamat, amely során egy PowerPoint prezentációs fájlt (PPTX) HTML oldalak sorozatává alakítják, amelyeket közvetlenül a webböngészőben lehet megjeleníteni. A konverzió megőrzi a diaelrendezéseket, képeket, betűtípusokat, és opcionálisan a előadói jegyzeteket, ezáltal megszüntetve a szerveren szükséges Office telepítéseket. Ez a technika lehetővé teszi a **PowerPoint jegyzetek megjelenítését** a diák mellett és a **HTML erőforrások beágyazását** a zökkenőmentes integrációhoz.
+## Mi az a PPTX konvertálása HTML‑re?
+A PPTX HTML‑re konvertálása egy PowerPoint prezentációt web‑kész HTML oldalak sorozatává alakítja, megőrizve a diák elrendezését, képeit, betűtípusait, és opcionálisan a előadói jegyzeteket, lehetővé téve a böngészők számára a tartalom megjelenítését Office telepítés nélkül. Ez a folyamat lehetővé teszi a **PowerPoint jegyzetek megjelenítését** a diák mellett, valamint a **HTML erőforrások beágyazását** a zökkenőmentes integrációhoz.
 
-## Hogyan hozzunk létre HTML-t PowerPointból a GroupDocs Viewer segítségével?
-A PowerPoint HTML-re konvertálásához betölti a PPTX‑et egy `Viewer` példányba, konfigurálja a `HtmlViewOptions`‑t az erőforrások beágyazásához és a jegyzetek rendereléséhez, majd meghívja a megtekintési metódust, amely egy sor HTML fájlt generál. A teljes munkafolyamat általában három tömör Java sorba fér bele, miután a könyvtárat hozzáadta a projekthez.
+## Hogyan hozhatunk létre HTML‑t PowerPointból a GroupDocs Viewer segítségével?
+HTML‑t generálhat egy PowerPoint fájlból három rövid lépésben, miután a könyvtárat hozzáadta a projektjéhez.  
+**Közvetlen válasz:** Töltse be a PPTX‑et egy `Viewer` példány segítségével, konfigurálja a `HtmlViewOptions`‑t az erőforrások beágyazásához és a jegyzetek megjelenítéséhez, majd hívja meg a `viewer.view()`‑t, hogy önálló HTML oldalak sorozatát hozza létre. Ez a megközelítés csak néhány Java kódsort igényel, és bármely szerver‑oldali környezetben működik.
 
-A `Viewer` a GroupDocs Viewer központi osztálya, amely betölti a dokumentumot és a kívánt kimeneti formátumba rendereli. A `HtmlViewOptions` a konfigurációs objektum, amely szabályozza, hogyan készül a HTML, beleértve, hogy a jegyzetek szerepelnek-e, és hogy minden erőforrás (képek, CSS, betűk) közvetlenül a HTML fájlokba legyen beágyazva.
+`Viewer` a központi osztály, amely megnyit egy dokumentumot és vezérli a renderelési folyamatot. Absztrahálja a fájlformátum kezelését, így nem szükséges a Microsoft Office telepítése.
+
+`HtmlViewOptions` a konfigurációs objektum, amely szabályozza, hogyan készül a HTML, beleértve, hogy a beszélőjegyzetek szerepelnek-e, és hogy az összes erőforrás (képek, CSS, betűtípusok) közvetlenül a HTML fájlokba legyen beágyazva.
 
 ### Előfeltételek
-- **Java Development Kit (JDK)** – 8-as vagy újabb verzió.  
+- **Java Development Kit (JDK)** – 8 vagy újabb verzió.  
 - **IDE** – IntelliJ IDEA, Eclipse vagy bármely Java‑kompatibilis szerkesztő.  
 - **Maven** – a függőségkezeléshez (Gradle is működik).  
-- Alapvető ismeretek a Java projektstruktúrákról.
+- Alapvető ismeretek a Java projekt struktúrákról.
 
 ### A GroupDocs.Viewer beállítása Java-hoz
 
 #### Maven konfiguráció
-Adja hozzá a GroupDocs tárolót és a függőséget a `pom.xml`‑hez:
+Add the GroupDocs repository and dependency to your `pom.xml`:
 
 ```xml
 <repositories>
@@ -120,7 +123,7 @@ Adja hozzá a GroupDocs tárolót és a függőséget a `pom.xml`‑hez:
 ```
 
 #### Licenc beszerzése
-Szerezzen be egy ingyenes próbaverziót vagy állandó licencet a hivatalos áruházból. Érvényes licenc nélkül a kimenet vízjelet tartalmazhat, vagy csak az első néhány dia jelenik meg. Látogassa meg a [GroupDocs Purchase](https://purchase.groupdocs.com/buy) oldalt a licencelési lehetőségekért.
+Obtain a free trial or a permanent license from the official store. Without a valid license, output may contain watermarks or be limited to the first few slides. Visit [GroupDocs Purchase](https://purchase.groupdocs.com/buy) for licensing options.
 
 ```java
 import com.groupdocs.viewer.Viewer;
@@ -132,15 +135,15 @@ try (Viewer viewer = new Viewer("path/to/your/document.pptx")) {
 ```
 
 ## A GroupDocs Viewer licencelésének megértése Java-hoz
-A GroupDocs Viewer licencelése határozza meg, mely funkciók érhetők el. Egy nem licencelt példány minden renderelt oldalra „Powered by GroupDocs” vízjelet helyez, és korlátozza a kötegelt feldolgozást. Töltse be a licencfájlt a alkalmazás indításakor, hogy elkerülje ezeket a korlátozásokat.
+GroupDocs Viewer licensing determines which features are unlocked. An unlicensed instance will insert a “Powered by GroupDocs” watermark on each rendered page and restrict batch processing. Load your license file early in the application to avoid these limitations.
 
 ## Implementációs útmutató
 
-### Funkció: prezentáció megjelenítése jegyzetekkel
-Ez a rész bemutatja, hogyan rendereljünk egy PPTX fájlt HTML-re, miközben a jegyzeteket is belefoglaljuk, ami elengedhetetlen a **PowerPoint böngészőben történő renderelése** szcenáriókhoz, ahol a prezentáló kommentárjának a diákhoz kell tartoznia.
+### Funkció: prezentáció renderelése jegyzetekkel
+This section demonstrates rendering a PPTX file to HTML while including speaker notes, which is essential for **PowerPoint böngészőben történő rendereléséhez** scenarios where the presenter’s commentary must travel with the slides.
 
 #### 1. lépés: kimeneti könyvtár és fájlformátum meghatározása
-Állítsa be azt a mappát, ahová a generált HTML oldalak mentésre kerülnek:
+Set the folder where the generated HTML pages will be saved:
 
 ```java
 import java.nio.file.Path;
@@ -151,7 +154,7 @@ Path pageFilePathFormat = YOUR_OUTPUT_DIRECTORY.resolve("page_{0}.html");
 ```
 
 #### 2. lépés: nézetbeállítások konfigurálása
-A `HtmlViewOptions` konfigurálja a HTML renderelési beállításokat, például az erőforrások beágyazását és a jegyzetek megjelenítését. Hozzon létre olyan nézetbeállítást, amely beágyazza az erőforrásokat és engedélyezi a jegyzetek renderelését:
+`HtmlViewOptions` configures HTML rendering options such as resource embedding and note inclusion. Create view options that embed resources and enable note rendering:
 
 ```java
 import com.groupdocs.viewer.options.HtmlViewOptions;
@@ -160,10 +163,10 @@ HtmlViewOptions viewOptions = HtmlViewOptions.forEmbeddedResources(pageFilePathF
 viewOptions.setRenderNotes(true); // Enable note rendering
 ```
 
-> **Pro tipp:** `forEmbeddedResources` önálló HTML-t hoz létre, ami egyszerűsíti a webkiszolgálókra való telepítést.
+> **Pro tipp:** A `forEmbeddedResources` önálló HTML‑t hoz létre, ami egyszerűsíti a webkiszolgálókra való telepítést.
 
 #### 3. lépés: dokumentum betöltése és renderelése
-Végül renderelje a PPTX fájlt a konfigurált beállításokkal:
+Finally, render the PPTX file using the configured options:
 
 ```java
 try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_WITH_NOTES"))) {
@@ -174,57 +177,57 @@ try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_
 
 **Hibaelhárítási tipp:** Ellenőrizze, hogy a forrásfájl útvonala létezik és olvasható. Hiányzó fájl esetén `FileNotFoundException` keletkezik.
 
-## Java prezentáció webes konvertálása: az eredmény beágyazása
-A fenti kóddal generált HTML fájlok közvetlenül kiszolgálhatók a webalkalmazásból. Mivel az erőforrások be vannak ágyazva, csak a kimeneti mappát kell átmásolnia a statikus‑tartalom könyvtárába, és az első `page_0.html` fájlra hivatkozni egy `<iframe>`‑ben vagy egy szokásos `<div>`‑ben.
+## Java prezentáció konvertálása webre: az eredmény beágyazása
+The HTML files generated by the code above can be served directly from your web application. Because resources are embedded, you only need to copy the output folder to your static‑content directory and reference the first `page_0.html` file in an `<iframe>` or a regular `<div>`.
 
 ## Gyakorlati alkalmazások
-- **Online tanulási platformok** – Előadási diák megjelenítése az oktató jegyzeteivel a gazdagabb tanulási élményért.  
-- **Vállalati képzési modulok** – A tréner kommentárjának beágyazása minden diára önálló tanulási kurzusokhoz.  
-- **Dokumentumkezelő rendszerek** – Azonnali web‑kész előnézet biztosítása a prezentációkról, miközben minden annotáció megmarad.
+- **Online tanulási platformok** – Előadási diák megjelenítése az oktató jegyzeteivel együtt a gazdagabb tanulási élményért.  
+- **Vállalati képzési modulok** – A tréner kommentárjainak beágyazása minden diára önálló tanfolyamokhoz.  
+- **Dokumentumkezelő rendszerek** – Azonnali web‑kész előnézetek biztosítása a prezentációkról, miközben minden annotáció megmarad.
 
-## Teljesítmény szempontok
-- Használjon **try‑with‑resources**‑t a `Viewer` példány automatikus lezárásához és a memória felszabadításához.  
-- Gyorsítótárazza a renderelt HTML‑t a gyakran elérhető prezentációk esetén a CPU terhelés csökkentése érdekében.  
-- Figyelje a JVM heap használatát nagy PPTX fájlok feldolgozásakor; növelje a heap méretét, ha `OutOfMemoryError`-t kap.  
-- A GroupDocs Viewer képes **100 oldalas prezentációkat 2 másodperc alatt** feldolgozni egy tipikus 4‑magos szerveren, ami bizonyítja alkalmasságát nagy áteresztőképességű környezetekben.
+## Teljesítménybeli szempontok
+- Use **try‑with‑resources** to automatically close the `Viewer` instance and free memory.  
+- Cache rendered HTML for frequently accessed presentations to reduce CPU load.  
+- Monitor JVM heap usage when processing large PPTX files; increase the heap size if you encounter `OutOfMemoryError`.  
+- GroupDocs Viewer can process **100‑page presentations in under 2 seconds** on a typical 4‑core server, demonstrating its suitability for high‑throughput environments.
 
 ## Gyakori problémák és megoldások
 | Probléma | Megoldás |
 |----------|----------|
 | **A jegyzetek nem jelennek meg** | Győződjön meg róla, hogy a `viewOptions.setRenderNotes(true)` hívás megtörtént a renderelés előtt. |
-| **Lassú renderelés nagy fájlok esetén** | Engedélyezze a gyorsítótárazást, és a lapokat kérésre renderelje, ne egyszerre mindet. |
-| **Fájlútvonal hibák** | Használja a `Paths.get(...)`‑t, és ellenőrizze a relatív és abszolút útvonalak helyességét. |
+| **Lassú renderelés nagy fájloknál** | Engedélyezze a cache‑t és renderelje az oldalakat igény szerint, ne egyszerre mindet. |
+| **Fájlútvonal hibák** | Használja a `Paths.get(...)`‑t és ellenőrizze a relatív és abszolút útvonalakat. |
 
 ## Gyakran ismételt kérdések
 
-**Q: Renderelhetek PDF dokumentumokat jegyzetekkel a GroupDocs Viewer Java használatával?**  
-A: Igen – ugyanaz az `HtmlViewOptions` API képes PDF‑eket beágyazott annotációkkal renderelni.
+**Q:** Renderelhetek PDF dokumentumokat jegyzetekkel a GroupDocs Viewer Java segítségével?  
+**A:** Igen – ugyanaz az `HtmlViewOptions` API képes PDF‑ket beágyazott annotációkkal renderelni.
 
-**Q: Kompatibilis a GroupDocs Viewer régebbi Java verziókkal?**  
-A: A hivatalos támogatás JDK 8‑tól kezdődik; a régebbi verziók esetleg hiányoznak a legújabb renderelési funkciókból.
+**Q:** Kompatibilis a GroupDocs Viewer régebbi Java verziókkal?  
+**A:** A hivatalos támogatás JDK 8‑tól kezdődik; a régebbi verziók esetleg hiányoznak a legújabb renderelési funkciókból.
 
-**Q: Hogyan kezeljem a nagyon nagy prezentációs fájlokat?**  
-A: Renderelje egyesével a diákat, használjon egyetlen `HtmlViewOptions` példányt, és gyorsítótárazza a HTML‑t a memóriahasználat alacsonyan tartásához.
+**Q:** Hogyan kezeljem a nagyon nagy prezentációs fájlokat?  
+**A:** Renderelje egyesével minden diát, használjon egyetlen `HtmlViewOptions` példányt, és cache-elje a HTML‑t a memóriahasználat alacsonyan tartásához.
 
-**Q: Milyen licencelési lehetőségek állnak rendelkezésre a GroupDocs Viewerhez?**  
-A: Vannak ingyenes próbaverziók, ideiglenes értékelő licencek és teljes vásárlási licencek a termeléshez. Tekintse meg a licencoldalt a részletekért.
+**Q:** Milyen licencelési lehetőségek állnak rendelkezésre a GroupDocs Viewer számára?  
+**A:** A lehetőségek közé tartozik az ingyenes próba, az ideiglenes értékelési licenc, valamint a teljes vásárlású licenc a termeléshez. Tekintse meg a licencelési oldalt a részletekért.
 
-**Q: Hol találok további fejlett használati példákat?**  
-A: Látogassa meg a [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) oldalt a részletes dokumentációért és kópmintákért.
+**Q:** Hol találok fejlettebb használati példákat?  
+**A:** Látogassa meg a [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) oldalt a részletes dokumentációért és kópmintákért.
 
 ## Erőforrások
-- **Documentation**: Fedezze fel a részletes útmutatókat a [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/) oldalon.  
-- **API reference**: Részletes API információk érhetők el a [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) oldalon.  
-- **Download**: Szerezze be a legújabb kiadásokat a [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/) oldalról.  
-- **Purchase and trial**: Tudjon meg többet a licencelésről a [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) oldalon, vagy indítson ingyenes próbát a [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/) oldalon.  
-- **Support**: Kérdések esetén látogassa meg a [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9) fórumot.
+- **Dokumentáció**: Explore comprehensive guides at [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/).  
+- **API referencia**: Detailed API information is available at [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/).  
+- **Letöltés**: Get the latest releases from [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/).  
+- **Vásárlás és próba**: Learn about licensing on the [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) or start a free trial at [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/).  
+- **Támogatás**: For questions, visit the [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9).
 
 ## Kapcsolódó oktatóanyagok
 
-- [GroupDocs Viewer Java Tutorial - Convert Word to HTML and Render Documents with Comments](/viewer/java/advanced-rendering/mastering-document-rendering-comments-groupdocs-viewer-java/)
-- [How to Convert Excel to HTML and Render Hidden Rows & Columns in Java with GroupDocs.Viewer](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
-- [How to Render MS Project Files as HTML, JPG, PNG, and PDF with Notes Using GroupDocs.Viewer for Java](/viewer/java/rendering-basics/render-ms-project-html-jpg-png-pdf-notes-groupdocs-java/)
+- [GroupDocs Viewer Java oktatóanyag – Word konvertálása HTML‑re és dokumentumok megjelenítése megjegyzésekkel](/viewer/java/advanced-rendering/mastering-document-rendering-comments-groupdocs-viewer-java/)
+- [Hogyan konvertáljunk Excel-t HTML‑re és jelenítsünk meg rejtett sorokat és oszlopokat Java‑ban a GroupDocs.Viewer segítségével](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
+- [Hogyan rendereljünk MS Project fájlokat HTML, JPG, PNG és PDF formátumban jegyzetekkel a GroupDocs.Viewer for Java használatával](/viewer/java/rendering-basics/render-ms-project-html-jpg-png-pdf-notes-groupdocs-java/)
 
-**Last Updated:** 2026-10-10  
-**Tested With:** GroupDocs.Viewer 25.2  
-**Author:** GroupDocs
+**Utoljára frissítve:** 2026-12-20  
+**Tesztelve ezzel:** GroupDocs.Viewer 25.2  
+**Szerző:** GroupDocs
