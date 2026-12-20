@@ -1,7 +1,7 @@
 ---
-date: '2026-10-10'
+date: '2026-12-20'
 description: GroupDocs Viewer for Java kullanarak PowerPoint'ten HTML oluşturmayı
-  öğrenin; dönüşüm, lisanslama ve gömme seçeneklerini kapsar.
+  öğrenin, conversion, licensing ve embedding seçeneklerini kapsar.
 images:
 - /java/advanced-rendering/groupdocs-viewer-java-presentation-notes-rendering/og-image.png
 keywords:
@@ -10,16 +10,16 @@ keywords:
 - display powerpoint notes
 - embed resources html
 - render powerpoint in browser
-lastmod: '2026-10-10'
+lastmod: '2026-12-20'
 og_description: GroupDocs Viewer for Java ile PowerPoint'ten HTML oluşturun. Adım
-  adım kılavuz, dönüşüm, note rendering, lisanslama ve web sayfalarına HTML gömme
-  işlemlerini gösterir.
+  adım rehber, conversion, note rendering, licensing ve HTML'yi web sayfalarına embedding
+  gösterir.
 og_image_alt: GroupDocs Viewer Java rendering PowerPoint slides with speaker notes
   to HTML
-og_title: GroupDocs Viewer for Java ile PowerPoint'ten HTML oluşturun
+og_title: GroupDocs Viewer for Java ile PowerPoint'ten HTML oluşturma
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-10'
+  dateModified: '2026-12-20'
   description: Learn how to create html from powerpoint using GroupDocs Viewer for
     Java, covering conversion, licensing, and embedding options.
   headline: Create html from powerpoint with GroupDocs Viewer for Java
@@ -62,7 +62,7 @@ tags:
 - java presentation rendering
 - html conversion
 - create html from powerpoint
-title: GroupDocs Viewer for Java ile PowerPoint'ten HTML oluşturun
+title: GroupDocs Viewer for Java ile PowerPoint'ten HTML oluşturma
 type: docs
 url: /tr/java/advanced-rendering/groupdocs-viewer-java-presentation-notes-rendering/
 weight: 1
@@ -70,9 +70,9 @@ weight: 1
 
 # PowerPoint'ten HTML oluşturma - GroupDocs Viewer for Java ile
 
-Bu öğreticide, GroupDocs Viewer for Java kullanarak **PowerPoint'ten HTML oluştur** öğreneceksiniz. Bir PPTX dosyasını HTML'ye dönüştürmek, slaytları modern bir tarayıcıda anında görüntülemenizi sağlar; bu, e‑öğrenme platformları, kurumsal eğitim portalları veya Microsoft Office kurulumuna ihtiyaç duymadan web‑hazır ön izleme gerektiren belge‑yönetim sistemleri için mükemmeldir. Kılavuz, kurulum, lisanslama, konuşmacı notlarıyla render etme ve oluşturulan HTML'yi bir web sayfasına yerleştirme adımlarını gösterir.
+Bu öğreticide, GroupDocs Viewer for Java kullanarak **PowerPoint'ten HTML oluşturmayı** öğreneceksiniz. Bir PPTX dosyasını HTML'ye dönüştürmek, slaytları modern bir tarayıcıda anında görüntülemenizi sağlar; bu, e‑öğrenme platformları, kurumsal eğitim portalları veya Microsoft Office kurulumuna ihtiyaç duymadan web‑hazır ön izleme gerektiren belge‑yönetim sistemleri için mükemmeldir. GroupDocs Viewer **50+ giriş ve çıkış formatını** destekler, böylece birçok belge türü için tek bir kütüphaneye güvenebilirsiniz. Rehber, kurulum, lisanslama, konuşmacı notlarıyla render etme ve oluşturulan HTML'yi bir web sayfasına yerleştirme adımlarını size gösterir.
 
-![Notlarla Sunumları Render Etme - GroupDocs.Viewer for Java](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
+![Render Presentations with Notes with GroupDocs.Viewer for Java](/viewer/advanced-rendering/render-presentations-with-notes-java.png)
 
 ## Hızlı cevaplar
 - **GroupDocs.Viewer PPTX'i HTML'ye dönüştürebilir mi?** Evet – tek adımlı PPTX‑to‑HTML dönüşümü ve isteğe bağlı not render'ı sağlar.  
@@ -80,18 +80,21 @@ Bu öğreticide, GroupDocs Viewer for Java kullanarak **PowerPoint'ten HTML olu�
 - **Hangi Java sürümü gereklidir?** JDK 8 veya üzeri desteklenir; daha iyi performans için JDK 11+ önerilir.  
 - **Hangi çıktı formatları mevcut?** HTML, PDF ve görüntü formatları (PNG, JPEG) kutudan çıkar çıkmaz desteklenir.  
 - **Kütüphaneyi eklemenin tek yolu Maven mi?** Maven en yaygın yöntemdir, ancak Gradle kullanabilir veya JAR dosyalarını manuel olarak ekleyebilirsiniz.  
-- **Oluşturulan HTML'yi bir web sayfasına nasıl gömebilirim?** `HtmlViewOptions.forEmbeddedResources()` kullanarak kendi içinde bütünleşik HTML dosyaları oluşturun ve ilk sayfayı (ör. `page_0.html`) bir `<iframe>` veya `<div>` içinde referans verin.
+- **Oluşturulan HTML'yi bir web sayfasına nasıl gömebilirim?** `HtmlViewOptions.forEmbeddedResources()` kullanarak bağımsız HTML dosyaları oluşturun ve ilk sayfayı (ör. `page_0.html`) bir `<iframe>` veya `<div>` içinde referans verin.
 
 ## PPTX'i HTML'ye dönüştürmek nedir?
-`convert pptx to html` bir PowerPoint sunum dosyasını (PPTX) doğrudan bir web tarayıcısında render edilebilen bir dizi HTML sayfasına dönüştürme işlemidir. Dönüşüm, slayt düzenlerini, görselleri, yazı tiplerini ve isteğe bağlı olarak konuşmacı notlarını korur, sunucuda Office kurulumuna gerek kalmaz. Bu teknik, slaytların yanında **PowerPoint notlarını görüntüleme** ve **kaynakları HTML olarak gömme** imkanı sağlayarak sorunsuz entegrasyon sunar.
+PPTX'i HTML'ye dönüştürmek, bir PowerPoint sunumunu slayt düzenlerini, görselleri, yazı tiplerini ve isteğe bağlı olarak konuşmacı notlarını koruyan web‑hazır HTML sayfalarına dönüştürür; bu sayede tarayıcılar içeriği herhangi bir Office kurulumuna ihtiyaç duymadan render eder. Bu süreç, slaytların yanında **PowerPoint notlarını görüntüleme** ve **kaynakları HTML içinde gömme** imkanı sağlayarak sorunsuz entegrasyon sunar.
 
 ## GroupDocs Viewer ile PowerPoint'ten HTML nasıl oluşturulur?
-PowerPoint'i HTML'ye dönüştürmek için PPTX'i bir `Viewer` örneğine yüklersiniz, `HtmlViewOptions`'ı kaynakları gömmek ve notları render etmek için yapılandırırsınız ve ardından view metodunu çağırarak bir dizi HTML dosyası oluşturursunuz. Kütüphane projenize eklendikten sonra tüm iş akışı genellikle üç kısa Java satırı içinde sığar.
+Kütüphane projenize eklendikten sonra bir PowerPoint dosyasından HTML oluşturmak üç kısa adımda yapılabilir.  
+**Doğrudan cevap:** PPTX'i bir `Viewer` örneğiyle yükleyin, `HtmlViewOptions`'ı kaynakları gömmek ve notları render etmek için yapılandırın, ardından `viewer.view()` çağırarak bir dizi bağımsız HTML sayfası üretin. Bu yaklaşım sadece birkaç satır Java kodu gerektirir ve herhangi bir sunucu‑tarafı ortamda çalışır.
 
-`Viewer`, bir belgeyi yükleyen ve seçilen çıktı formatına render eden GroupDocs Viewer'ın temel sınıfıdır. `HtmlViewOptions` ise HTML'in nasıl üretileceğini kontrol eden yapılandırma nesnesidir; konuşmacı notlarının dahil edilip edilmemesi ve tüm kaynakların (görseller, CSS, yazı tipleri) doğrudan HTML dosyalarına gömülüp gömülmeyeceği gibi ayarları içerir.
+`Viewer`, bir belgeyi açan ve renderleme hattını yöneten temel sınıftır. Dosya‑formatı işleme soyutlaması sayesinde Microsoft Office kurulu olmasına gerek kalmaz.
+
+`HtmlViewOptions`, HTML'nin nasıl üretileceğini kontrol eden yapılandırma nesnesidir; konuşmacı notlarının dahil edilip edilmediği ve tüm kaynakların (görseller, CSS, yazı tipleri) doğrudan HTML dosyalarına gömülüp gömülmediği gibi ayarları içerir.
 
 ### Önkoşullar
-- **Java Development Kit (JDK)** – sürüm 8 veya daha yenisi.  
+- **Java Development Kit (JDK)** – sürüm 8 veya daha yeni.  
 - **IDE** – IntelliJ IDEA, Eclipse veya herhangi bir Java‑uyumlu editör.  
 - **Maven** – bağımlılık yönetimi için (Gradle da çalışır).  
 - Java proje yapıları hakkında temel bilgi.
@@ -99,7 +102,7 @@ PowerPoint'i HTML'ye dönüştürmek için PPTX'i bir `Viewer` örneğine yükle
 ### GroupDocs.Viewer for Java Kurulumu
 
 #### Maven yapılandırması
-Add the GroupDocs repository and dependency to your `pom.xml`:
+`pom.xml` dosyanıza GroupDocs deposunu ve bağımlılığı ekleyin:
 
 ```xml
 <repositories>
@@ -132,15 +135,15 @@ try (Viewer viewer = new Viewer("path/to/your/document.pptx")) {
 ```
 
 ## Java için GroupDocs Viewer lisanslamasını anlama
-GroupDocs Viewer lisanslaması, hangi özelliklerin açılacağını belirler. Lisanssız bir örnek, her render edilen sayfaya “Powered by GroupDocs” filigranı ekler ve toplu işleme kısıtlamaları getirir. Bu sınırlamalardan kaçınmak için lisans dosyanızı uygulamanın erken aşamasında yükleyin.
+GroupDocs Viewer lisanslaması, hangi özelliklerin açılacağını belirler. Lisanssız bir örnek, her render edilen sayfaya “Powered by GroupDocs” filigranı ekler ve toplu işleme kısıtlama getirir. Bu sınırlamalardan kaçınmak için lisans dosyanızı uygulamanın erken aşamasında yükleyin.
 
 ## Uygulama rehberi
 
 ### Özellik: Notlarla bir sunumu render etme
-Bu bölüm, konuşmacı notlarını dahil ederek bir PPTX dosyasını HTML'ye render etmeyi gösterir; bu, sunumcunun yorumunun slaytlarla birlikte taşınması gereken **tarayıcıda PowerPoint render etme** senaryoları için kritiktir.
+Bu bölüm, konuşmacı notlarını da içerecek şekilde bir PPTX dosyasını HTML'ye render etmeyi gösterir; bu, **tarayıcıda PowerPoint render etme** senaryolarında sunumcunun yorumunun slaytlarla birlikte taşınması gerektiği durumlar için önemlidir.
 
 #### Adım 1: çıktı dizinini ve dosya formatını tanımlama
-Set the folder where the generated HTML pages will be saved:
+Oluşturulan HTML sayfalarının kaydedileceği klasörü ayarlayın:
 
 ```java
 import java.nio.file.Path;
@@ -151,7 +154,7 @@ Path pageFilePathFormat = YOUR_OUTPUT_DIRECTORY.resolve("page_{0}.html");
 ```
 
 #### Adım 2: görünüm seçeneklerini yapılandırma
-`HtmlViewOptions` configures HTML rendering options such as resource embedding and note inclusion. Create view options that embed resources and enable note rendering:
+`HtmlViewOptions`, kaynak gömme ve not ekleme gibi HTML render seçeneklerini yapılandırır. Kaynakları gömen ve not render'ını etkinleştiren görünüm seçeneklerini oluşturun:
 
 ```java
 import com.groupdocs.viewer.options.HtmlViewOptions;
@@ -160,10 +163,10 @@ HtmlViewOptions viewOptions = HtmlViewOptions.forEmbeddedResources(pageFilePathF
 viewOptions.setRenderNotes(true); // Enable note rendering
 ```
 
-> **Pro ipucu:** `forEmbeddedResources` kendi içinde bütünleşik HTML üretir, bu da web sunucularına dağıtımı basitleştirir.
+> **Pro ipucu:** `forEmbeddedResources` bağımsız HTML üretir, bu da web sunucularına dağıtımı basitleştirir.
 
 #### Adım 3: belgeyi yükle ve render et
-Finally, render the PPTX file using the configured options:
+Son olarak, yapılandırılmış seçenekleri kullanarak PPTX dosyasını render edin:
 
 ```java
 try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_WITH_NOTES"))) {
@@ -174,51 +177,50 @@ try (Viewer viewer = new Viewer(YOUR_DOCUMENT_DIRECTORY.resolve("TestFiles.PPTX_
 
 **Sorun giderme ipucu:** Kaynak dosya yolunun mevcut ve okunabilir olduğunu doğrulayın. Eksik bir dosya `FileNotFoundException` hatasına neden olur.
 
-## Java sunum web dönüşümü: sonucu gömme
-Yukarıdaki kod tarafından oluşturulan HTML dosyaları doğrudan web uygulamanızdan hizmet verilebilir. Kaynaklar gömülü olduğundan, çıktı klasörünü statik‑içerik dizininize kopyalamanız ve ilk `page_0.html` dosyasını bir `<iframe>` veya normal bir `<div>` içinde referans vermeniz yeterlidir.
+## Java sunum web dönüşümü: sonucun gömülmesi
+Yukarıdaki kod tarafından oluşturulan HTML dosyaları doğrudan web uygulamanızdan sunulabilir. Kaynaklar gömülü olduğu için, çıktı klasörünü statik‑içerik dizininize kopyalamanız ve ilk `page_0.html` dosyasını bir `<iframe>` veya normal bir `<div>` içinde referans vermeniz yeterlidir.
 
 ## Pratik uygulamalar
 - **Çevrimiçi öğrenme platformları** – Daha zengin bir öğrenme deneyimi için ders slaytlarını eğitmen notlarıyla birlikte gösterin.  
-- **Kurumsal eğitim modülleri** – Her slaytın yanında eğitmen yorumlarını gömerek kendi hızında kurslar sağlayın.  
+- **Kurumsal eğitim modülleri** – Her slaytın yanında eğitmen yorumlarını gömerek kendi hızında kurslar sunun.  
 - **Belge yönetim sistemleri** – Tüm açıklamaları koruyarak sunumların anlık web‑hazır ön izlemelerini sağlayın.
 
 ## Performans değerlendirmeleri
 - **try‑with‑resources** kullanarak `Viewer` örneğini otomatik olarak kapatın ve belleği serbest bırakın.  
 - Sık erişilen sunumlar için render edilmiş HTML'yi önbelleğe alarak CPU yükünü azaltın.  
 - Büyük PPTX dosyalarını işlerken JVM yığın kullanımını izleyin; `OutOfMemoryError` alırsanız yığın boyutunu artırın.  
-- GroupDocs Viewer, tipik bir 4‑çekirdek sunucuda **100‑sayfalık sunumları 2 saniyenin altında** işleyebilir; bu da yüksek verimli ortamlar için uygunluğunu gösterir.
+- GroupDocs Viewer, tipik bir 4‑çekirdek sunucuda **100‑sayfalık sunumları 2 saniyenin altında** işleyebilir; bu da yüksek verimli ortamlara uygunluğunu gösterir.
 
 ## Yaygın sorunlar ve çözümler
-
 | Sorun | Çözüm |
 |-------|----------|
-| **Notlar görünmüyor** | Render işleminden önce `viewOptions.setRenderNotes(true)` çağrıldığından emin olun. |
-| **Büyük dosyalarda yavaş render** | Önbellekleme etkinleştirin ve sayfaları hepsini bir anda render etmek yerine isteğe bağlı olarak render edin. |
+| **Notlar görünmüyor** | Render'den önce `viewOptions.setRenderNotes(true)` çağrıldığından emin olun. |
+| **Büyük dosyalarda yavaş render** | Önbellekleme etkinleştirin ve sayfaları hepsini bir anda render etmek yerine talep üzerine render edin. |
 | **Dosya yolu hataları** | `Paths.get(...)` kullanın ve göreli ile mutlak yolları iki kez kontrol edin. |
 
 ## Sıkça sorulan sorular
 
-**S: GroupDocs Viewer Java ile notlu PDF belgelerini render edebilir miyim?**  
+**S: GroupDocs Viewer Java ile notlu PDF belgeleri render edebilir miyim?**  
 C: Evet – aynı `HtmlViewOptions` API'si gömülü açıklamalarla PDF'leri render edebilir.
 
 **S: GroupDocs Viewer eski Java sürümleriyle uyumlu mu?**  
-C: Resmi destek JDK 8'den başlar; eski sürümler yeni render özelliklerinden yoksun olabilir.
+C: Resmi destek JDK 8'den başlar; daha eski sürümler yeni render özelliklerini kaçırabilir.
 
-**S: Çok büyük sunum dosyalarıyla nasıl başa çıkmalıyım?**  
-C: Her slaytı ayrı ayrı render edin, tek bir `HtmlViewOptions` örneğini yeniden kullanın ve bellek kullanımını düşük tutmak için HTML'yi önbelleğe alın.
+**S: Çok büyük sunum dosyalarını nasıl yönetmeliyim?**  
+C: Her slaytı ayrı ayrı render edin, tek bir `HtmlViewOptions` örneğini yeniden kullanın ve belleği düşük tutmak için HTML'yi önbelleğe alın.
 
-**S: GroupDocs Viewer için hangi lisans seçenekleri mevcuttur?**  
+**S: GroupDocs Viewer için hangi lisans seçenekleri mevcut?**  
 C: Ücretsiz denemeler, geçici değerlendirme lisansları ve üretim için tam satın alma lisansları gibi seçenekler vardır. Ayrıntılar için lisans sayfasına bakın.
 
 **S: Daha gelişmiş kullanım örneklerini nerede bulabilirim?**  
 C: Derinlemesine dokümantasyon ve kod örnekleri için [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) adresini ziyaret edin.
 
 ## Kaynaklar
-- **Dokümantasyon**: [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/) adresinde kapsamlı kılavuzları keşfedin.  
-- **API referansı**: Ayrıntılı API bilgileri [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) adresinde mevcuttur.  
-- **İndirme**: En son sürümleri [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/) adresinden alın.  
-- **Satın alma ve deneme**: Lisanslama hakkında bilgi edinmek için [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) adresini ziyaret edin veya ücretsiz deneme başlatmak için [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/) adresine gidin.  
-- **Destek**: Sorularınız için [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9) adresini ziyaret edin.
+- **Documentation**: Kapsamlı kılavuzları [GroupDocs Documentation](https://docs.groupdocs.com/viewer/java/) adresinde keşfedin.  
+- **API reference**: Ayrıntılı API bilgileri [GroupDocs API Reference](https://reference.groupdocs.com/viewer/java/) adresinde mevcuttur.  
+- **Download**: En son sürümleri [GroupDocs Downloads](https://releases.groupdocs.com/viewer/java/) adresinden edinin.  
+- **Purchase and trial**: Lisanslama hakkında bilgi almak için [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy) adresini ziyaret edin veya ücretsiz deneme için [GroupDocs Free Trial](https://releases.groupdocs.com/viewer/java/) adresini kullanın.  
+- **Support**: Sorularınız için [GroupDocs Support Forum](https://forum.groupdocs.com/c/viewer/9) adresini ziyaret edin.
 
 ## İlgili öğreticiler
 
@@ -226,8 +228,6 @@ C: Derinlemesine dokümantasyon ve kod örnekleri için [GroupDocs API Reference
 - [Excel'i HTML'ye Dönüştürme ve Gizli Satır ve Sütunları Java ile GroupDocs.Viewer ile Render Etme](/viewer/java/advanced-rendering/render-hidden-rows-columns-java-groupdocs-viewer/)
 - [MS Project Dosyalarını HTML, JPG, PNG ve PDF olarak Notlarla Render Etme - GroupDocs.Viewer for Java](/viewer/java/rendering-basics/render-ms-project-html-jpg-png-pdf-notes-groupdocs-java/)
 
----
-
-**Son Güncelleme:** 2026-10-10  
+**Son Güncelleme:** 2026-12-20  
 **Test Edilen Versiyon:** GroupDocs.Viewer 25.2  
 **Yazar:** GroupDocs
