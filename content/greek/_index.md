@@ -1,24 +1,27 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-26
-description: Ο οδηγός απόδοσης του GroupDocs Viewer σας βοηθά να render, cache και
-  watermark έγγραφα σε πάνω από 170 μορφές σε .NET και Java.
+date: 2026-12-26
+description: Ο οδηγός rendering του GroupDocs Viewer δείχνει πώς να render, cache
+  και watermark έγγραφα σε πάνω από 170 μορφές σε .NET και Java για high‑fidelity
+  viewing.
 is_root: true
 keywords:
-- groupdocs viewer rendering tutorial
+- groupdocs viewer rendering
 - document rendering
 - file format support
-lastmod: 2026-10-26
-linktitle: Οδηγοί GroupDocs Viewer
-og_description: Ο οδηγός απόδοσης του GroupDocs Viewer δείχνει πώς να render, cache
+- caching
+- watermarks
+lastmod: 2026-12-26
+linktitle: GroupDocs Viewer Οδηγοί
+og_description: Ο οδηγός rendering του GroupDocs Viewer δείχνει πώς να render, cache
   και watermark έγγραφα σε πάνω από 170 μορφές σε .NET και Java για high‑fidelity
-  προβολή.
+  viewing.
 og_image_alt: 'Guide: Render and display documents with GroupDocs Viewer in .NET and
   Java'
-og_title: Οδηγός απόδοσης του GroupDocs Viewer – render εγγράφων
+og_title: Οδηγός rendering του GroupDocs Viewer – render documents
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-26'
+  dateModified: '2026-12-26'
   description: GroupDocs Viewer rendering tutorial covers rendering, caching, watermarks,
     and document rendering across 170+ formats in .NET and Java.
   headline: GroupDocs Viewer rendering tutorial – render documents
@@ -44,7 +47,7 @@ tags:
 - .net
 - java
 - file formats
-title: Οδηγός απόδοσης του GroupDocs Viewer – render εγγράφων
+title: Οδηγός rendering του GroupDocs Viewer – render documents
 type: docs
 url: /el/
 weight: 11
@@ -52,129 +55,140 @@ weight: 11
 
 # Οδηγός απόδοσης GroupDocs Viewer – απόδοση εγγράφων
 
-Σε αυτόν τον **GroupDocs Viewer rendering tutorial**, θα μάθετε πώς να αποδίδετε, να κάνετε cache και να προσθέτετε υδατογράφημα σε έγγραφα σε περισσότερα από 170 μορφές αρχείων χρησιμοποιώντας τα GroupDocs Viewer APIs για .NET και Java. Είτε δημιουργείτε μια διαδικτυακή πύλη, έναν πελάτη επιφάνειας εργασίας ή μια εφαρμογή για κινητά, ο οδηγός παρέχει βήμα‑βήμα καθοδήγηση, συμβουλές βέλτιστων πρακτικών και παραδείγματα από τον πραγματικό κόσμο ώστε να μπορείτε να παρέχετε γρήγορα προβολή εγγράφων με τέλεια ακρίβεια pixel.
+Σε αυτό το **GroupDocs Viewer rendering tutorial**, θα μάθετε πώς να αποδίδετε, να κάνετε cache και να προσθέτετε υδατογράφημα σε έγγραφα σε περισσότερα από 170 μορφές αρχείων χρησιμοποιώντας τις GroupDocs Viewer APIs για .NET και Java. Είτε δημιουργείτε μια διαδικτυακή πύλη, έναν πελάτη επιφάνειας εργασίας ή μια εφαρμογή για κινητά, ο οδηγός παρέχει καθοδήγηση βήμα‑βήμα, συμβουλές βέλτιστων πρακτικών και παραδείγματα από τον πραγματικό κόσμο ώστε να μπορείτε να παρέχετε γρήγορα προβολή εγγράφων με τέλεια ανάλυση pixel‑perfect.
 
-## Γρήγορες Απαντήσεις
-- **Τι είναι ο οδηγός απόδοσης GroupDocs Viewer;** Αυτή είναι μια οδηγία βήμα‑βήμα που δείχνει πώς να αποδίδετε, να μετατρέπειτε και να προβάλλετε πάνω από 170 μορφές αρχείων με το GroupDocs Viewer για .NET και Java.  
-- **Ποιες πλατφόρμες υποστηρίζονται;** .NET (Framework, Core, .NET 5/6) and Java (8+).  
+## Γρήγορες απαντήσεις
+- **Τι είναι ο οδηγός απόδοσης GroupDocs Viewer;** Είναι ένας οδηγός βήμα‑βήμα που δείχνει πώς να αποδίδετε, να μετατρέπετε και να εμφανίζετε πάνω από 170 μορφές αρχείων με το GroupDocs Viewer για .NET και Java.  
+- **Ποιες πλατφόρμες υποστηρίζονται;** .NET (Framework, Core, .NET 5/6) και Java (8+).  
 - **Μπορώ να αποδώσω PDF και εικόνες;** Ναι – μπορείτε να εξάγετε σε HTML, JPEG, PNG και PDF.  
 - **Διατίθεται η προσωρινή αποθήκευση (caching);** Απόλυτα· αφιερωμένα tutorials καλύπτουν το caching και τη διαχείριση πόρων.  
-- **Χρειάζομαι άδεια;** Διατίθεται δωρεάν δοκιμή· απαιτείται εμπορική άδεια για παραγωγική χρήση.
+- **Χρειάζομαι άδεια;** Διατίθεται δωρεάν δοκιμή· απαιτείται εμπορική άδεια για χρήση σε παραγωγή.
 
 ## Τι είναι ο οδηγός απόδοσης GroupDocs Viewer;
 
-Ο οδηγός απόδοσης GroupDocs Viewer είναι μια επιμελημένη συλλογή οδηγών βήμα‑βήμα που δείχνει πώς να φορτώνετε, να αποδίδετε και να προσαρμόζετε την προβολή εγγράφων στις εφαρμογές σας χρησιμοποιώντας το GroupDocs Viewer API για .NET και Java· φορτώνοντας ένα έγγραφο με το Viewer API και καλώντας μια μέθοδο απόδοσης, λαμβάνετε αμέσως έξοδο σε HTML, εικόνα ή PDF, επιτρέποντας γρήγορη ανάπτυξη.
+Το **GroupDocs Viewer rendering tutorial** είναι μια επιμελημένη συλλογή οδηγών βήμα‑βήμα που δείχνουν πώς να φορτώνετε, να αποδίδετε και να προσαρμόζετε την προβολή εγγράφων στις εφαρμογές σας χρησιμοποιώντας το GroupDocs Viewer API για .NET και Java. Φορτώνοντας ένα έγγραφο με το Viewer API και καλώντας μια μέθοδο απόδοσης, λαμβάνετε αμέσως έξοδο σε HTML, εικόνα ή PDF, επιτρέποντας γρήγορη ανάπτυξη.
 
 ## Γιατί να χρησιμοποιήσετε το GroupDocs Viewer για απόδοση εγγράφων;
 
-Το GroupDocs Viewer υποστηρίζει πάνω από 170 μορφές αρχείων και μπορεί να επεξεργαστεί έγγραφα έως 500 σελίδες σε λιγότερο από δύο δευτερόλεπτα σε τυπικό εξοπλισμό διακομιστή, παρέχοντας οπτική πιστότητα pixel‑perfect χωρίς εξωτερικό λογισμικό· αυτή η υψηλής απόδοσης απόδοση παρέχει ακριβή αναπαράσταση σε HTML, εικόνες ή PDF, καθιστώντας την ιδανική για διαδικτυακές, επιτραπέζιες και κινητές εφαρμογές.
+Το GroupDocs Viewer υποστηρίζει **πάνω από 170 μορφές αρχείων** και μπορεί να επεξεργαστεί έγγραφα έως **500 σελίδες σε λιγότερο από δύο δευτερόλεπτα** σε τυπικό υλικό διακομιστή, παρέχοντας οπτική πιστότητα pixel‑perfect χωρίς εξωτερικό λογισμικό. Αυτή η υψηλής απόδοσης απόδοση παρέχει ακριβή αναπαράσταση σε HTML, εικόνες ή PDF, καθιστώντας την ιδανική για διαδικτυακές, επιτραπέζιες και κινητές εφαρμογές.
 
 - **Ευρεία υποστήριξη μορφών:** Πάνω από 170 τύπους αρχείων, συμπεριλαμβανομένων σύνθετων αρχείων CAD και εγγράφων γραφείου.  
 - **Απόδοση υψηλής πιστότητας:** Ακριβής οπτική αναπαράσταση σε HTML, εικόνες ή PDF.  
-- **Ευελιξία πολλαπλών πλατφορμών:** Λειτουργεί απρόσκοπτα σε περιβάλλοντα .NET και Java.  
+- **Ευελιξία πολλαπλών πλατφορμών:** Λειτουργεί άψογα σε περιβάλλοντα .NET και Java.  
 - **Επεκτάσιμη αρχιτεκτονική:** Προσαρμόστε τις γραμμές απόδοσης, προσθέστε υδατογραφήματα ή ενσωματώστε caching με ελάχιστη προσπάθεια.  
 
 {{% alert color="primary" %}}
-Ενδυναμώστε τις .NET εφαρμογές σας με δυνατότητες προβολής εγγράφων υψηλής πιστότητας. Τα tutorials μας για το GroupDocs.Viewer for .NET παρέχουν όλα όσα χρειάζεστε για να ενσωματώσετε έναν ισχυρό προβολέα εγγράφων. Μάθετε πώς να αποδίδετε πάνω από 170 μορφές εγγράφων σε HTML, JPEG, PNG και PDF. Εξερευνήστε προχωρημένα θέματα όπως η απόδοση συγκεκριμένων διατάξεων σε σχέδια CAD, η διαχείριση συνημμένων εγγράφων και η βελτιστοποίηση της απόδοσης. Ξεκινήστε να δημιουργείτε ανθεκτικές και επαγγελματικές εμπειρίες προβολής εγγράφων σε C#, ASP.NET και άλλα .NET frameworks.
+Ενδυναμώστε τις .NET εφαρμογές σας με δυνατότητες προβολής εγγράφων υψηλής πιστότητας. Τα tutorials μας για το GroupDocs.Viewer for .NET παρέχουν όλα όσα χρειάζεται να γνωρίζετε για την ενσωμάτωση ενός ισχυρού προβολέα εγγράφων. Μάθετε πώς να αποδίδετε πάνω από 170 μορφές εγγράφων σε HTML, JPEG, PNG και PDF. Εξερευνήστε προχωρημένα θέματα όπως η απόδοση συγκεκριμένων διατάξεων σε σχέδια CAD, η διαχείριση συνημμένων εγγράφων και η βελτιστοποίηση της απόδοσης. Ξεκινήστε να δημιουργείτε ανθεκτικές και επαγγελματικές εμπειρίες προβολής εγγράφων σε C#, ASP.NET και άλλα .NET frameworks.
 {{% /alert %}}
 
 ## Πώς να ξεκινήσετε με το GroupDocs Viewer σε .NET
 
-Εγκαταστήστε το πακέτο NuGet `GroupDocs.Viewer`, προσθέστε μια έγκυρη άδεια και αναφέρετε το κατάλληλο namespace στο έργο σας· στη συνέχεια δημιουργήστε μια παρουσία `Viewer` και καλέστε μία από τις μεθόδους απόδοσής του—όπως `RenderDocument` για έξοδο HTML ή `RenderPages` με `ImageOptions` για εικόνες PNG/JPEG—για να αποδώσετε οποιοδήποτε υποστηριζόμενο έγγραφο με λίγες μόνο γραμμές κώδικα.  
-Η κλάση `Viewer` είναι το κεντρικό στοιχείο που φορτώνει ένα έγγραφο και παρέχει μεθόδους απόδοσης όπως `RenderDocument` και `RenderPages`.
+Η κλάση `Viewer` είναι το κεντρικό στοιχείο του GroupDocs Viewer API· φορτώνει ένα έγγραφο, διαχειρίζεται τις γραμμές απόδοσης και παρέχει μεθόδους όπως `RenderDocument` για έξοδο HTML και `RenderPages` με `ImageOptions` για εικόνες PNG/JPEG, επιτρέποντας στους προγραμματιστές να δημιουργούν οπτικές αναπαραστάσεις με ελάχιστο κώδικα.  
+Εγκαταστήστε το πακέτο NuGet `GroupDocs.Viewer`, προσθέστε μια έγκυρη άδεια και αναφέρετε το κατάλληλο namespace στο έργο σας· στη συνέχεια δημιουργήστε μια παρουσία `Viewer` και καλέστε μία από τις μεθόδους απόδοσής του—όπως `RenderDocument` για έξοδο HTML ή `RenderPages` με `ImageOptions` για εικόνες PNG/JPEG—για να αποδώσετε οποιοδήποτε υποστηριζόμενο έγγραφο με λίγες μόνο γραμμές κώδικα.
 
-Πριν βυθιστείτε στους λεπτομερείς οδηγούς, βεβαιωθείτε ότι έχετε τις παρακάτω προαπαιτήσεις:
+Πριν βυθιστείτε στους λεπτομερείς οδηγούς, βεβαιωθείτε ότι έχετε τις ακόλουθες προαπαιτήσεις:
 
 - .NET 5/6 ή .NET Framework 4.6+ εγκατεστημένο  
-- Έγκυρη άδεια GroupDocs Viewer (ή δωρεάν δοκιμή)  
-- Πακέτο NuGet `GroupDocs.Viewer` προστέθηκε στο έργο σας  
+- Ένα έγκυρο άδεια GroupDocs Viewer (ή δωρεάν δοκιμή)  
+- Το πακέτο NuGet `GroupDocs.Viewer` προστέθηκε στο έργο σας  
 
 Αυτοί είναι σύνδεσμοι σε μερικούς χρήσιμους πόρους .NET:
 
-- [Φόρτωση Εγγράφων](./net/loading-documents/)
-- [Προηγμένες Επιλογές Φόρτωσης](./net/advanced-loading/)
-- [Προηγμένη Χρήση (Caching)](./net/advanced-usage-caching/)
-- [Επιλογές Απόδοσης](./net/rendering-options/)
-- [Απόδοση Αρχείων Αρχείου](./net/rendering-archive-files/)
-- [Απόδοση Σχεδίων CAD](./net/rendering-cad-drawings/)
-- [Ξεκινώντας](./net/getting-started/)
-- [Απόδοση Μηνυμάτων Email](./net/rendering-email-messages/)
-- [Απόδοση Εικόνας](./net/image-rendering/)
-- [Απόδοση Εγγράφων σε PDF](./net/rendering-documents-pdf/)
-- [Απόδοση Εγγράφων σε Εικόνες](./net/rendering-documents-images/)
-- [Απόδοση Εγγράφων σε HTML](./net/rendering-documents-html/)
-- [Επεξεργασία Συνημμένων Εγγράφων](./net/processing-document-attachments/)
-- [Απόδοση Αρχείων Κειμένου](./net/rendering-text-files/)
-- [Απόδοση Εγγράφων Visio](./net/rendering-visio-documents/)
-- [Απόδοση Ιστού Εγγράφων](./net/rendering-web-documents/)
-- [Απόδοση Εγγράφων Επεξεργασίας Κειμένου](./net/rendering-word-processing-documents/)
-- [Επιλογές Απόδοσης Φύλλων Εργασίας](./net/spreadsheet-rendering-options/)
-- [Επιλογές Απόδοσης PDF](./net/pdf-rendering-options/)
-- [Απόδοση Αρχείων Δεδομένων Outlook (PST, OST)](./net/rendering-outlook-data-files/)
-- [Απόδοση Εγγράφων Microsoft Project](./net/rendering-ms-project-documents/)
-- [Φόρτωση Εγγράφου](./net/document-loading/)
-- [Βασικές Αρχές Απόδοσης](./net/rendering-basics/)
-- [Προηγμένη Απόδοση](./net/advanced-rendering/)
-- [Βελτιστοποίηση Απόδοσης](./net/performance-optimization/)
-- [Ασφάλεια & Δικαιώματα](./net/security-permissions/)
-- [Υδατογραφήματα & Σχόλια](./net/watermarks-annotations/)
-- [Υποστήριξη Μορφών Αρχείων](./net/file-formats-support/)
-- [Απόδοση Εγγράφων στο Cloud & Απομακρυσμένα](./net/cloud-remote-document-rendering/)
-- [Caching & Διαχείριση Πόρων](./net/caching-resource-management/)
-- [Μεταδεδομένα & Ιδιότητες](./net/metadata-properties/)
-- [Εξαγωγή & Μετατροπή](./net/export-conversion/)
-- [Προσαρμοσμένη Απόδοση](./net/custom-rendering/)
+- [Loading Documents](./net/loading-documents/)
+- [Advanced Loading Options](./net/advanced-loading/)
+- [Advanced Usage (Caching)](./net/advanced-usage-caching/)
+- [Rendering Options](./net/rendering-options/)
+- [Rendering Archive Files](./net/rendering-archive-files/)
+- [Rendering CAD Drawings](./net/rendering-cad-drawings/)
+- [Getting Started](./net/getting-started/)
+- [Rendering Email Messages](./net/rendering-email-messages/)
+- [Image Rendering](./net/image-rendering/)
+- [Rendering Documents to PDF](./net/rendering-documents-pdf/)
+- [Rendering Documents to Images](./net/rendering-documents-images/)
+- [Rendering Documents to HTML](./net/rendering-documents-html/)
+- [Processing Document Attachments](./net/processing-document-attachments/)
+- [Rendering Text Files](./net/rendering-text-files/)
+- [Rendering Visio Documents](./net/rendering-visio-documents/)
+- [Rendering Web Documents](./net/rendering-web-documents/)
+- [Rendering Word Processing Documents](./net/rendering-word-processing-documents/)
+- [Spreadsheet Rendering Options](./net/spreadsheet-rendering-options/)
+- [PDF Rendering Options](./net/pdf-rendering-options/)
+- [Rendering Outlook Data Files (PST, OST)](./net/rendering-outlook-data-files/)
+- [Rendering Microsoft Project Documents](./net/rendering-ms-project-documents/)
+- [Document Loading](./net/document-loading/)
+- [Rendering Basics](./net/rendering-basics/)
+- [Advanced Rendering](./net/advanced-rendering/)
+- [Performance Optimization](./net/performance-optimization/)
+- [Security & Permissions](./net/security-permissions/)
+- [Watermarks & Annotations](./net/watermarks-annotations/)
+- [File Formats Support](./net/file-formats-support/)
+- [Cloud & Remote Document Rendering](./net/cloud-remote-document-rendering/)
+- [Caching & Resource Management](./net/caching-resource-management/)
+- [Metadata & Properties](./net/metadata-properties/)
+- [Export & Conversion](./net/export-conversion/)
+- [Custom Rendering](./net/custom-rendering/)
 
 {{% alert color="primary" %}}
-Ενσωματώστε έναν ευέλικτο και αποδοτικό προβολέα εγγράφων στις Java εφαρμογές σας με το GroupDocs.Viewer for Java. Τα tutorials μας θα σας καθοδηγήσουν σε κάθε βήμα, από τη ρύθμιση του περιβάλλοντος μέχρι την υλοποίηση προχωρημένων λειτουργιών απόδοσης. Μάθετε να εμφανίζετε πολυάριθμες μορφές αρχείων, συμπεριλαμβανομένων σύνθετων εγγράφων όπως αρχεία CAD πολλαπλών διατάξεων και αρχεία συμπιεσμένων με κωδικό πρόσβασης. Ακολουθήστε τα παραδείγματα μας για να αποδίδετε έγγραφα σε HTML5, εικόνες και PDF, επιτρέποντας εύκολη προβολή εγγράφων σε πολλαπλές πλατφόρμες.
+Ενσωματώστε έναν ευέλικτο και αποδοτικό προβολέα εγγράφων στις Java εφαρμογές σας με το GroupDocs.Viewer for Java. Τα tutorials μας θα σας καθοδηγήσουν σε κάθε βήμα, από τη ρύθμιση του περιβάλλοντος έως την υλοποίηση προχωρημένων λειτουργιών απόδοσης. Μάθετε να εμφανίζετε πολυάριθμες μορφές αρχείων, συμπεριλαμβανομένων σύνθετων εγγράφων όπως αρχεία CAD πολλαπλών διατάξεων και αρχεία αρχείων προστατευμένα με κωδικό. Ακολουθήστε τα παραδείγματα μας για να αποδίδετε έγγραφα σε HTML5, εικόνες και PDF, επιτρέποντας εύκολη προβολή εγγράφων πολλαπλών πλατφορμών.
 {{% /alert %}}
 
 ## Πώς να ξεκινήσετε με το GroupDocs Viewer σε Java
 
-Προσθέστε την εξάρτηση GroupDocs Viewer Maven (ή Gradle) στο έργο σας, διαμορφώστε ένα έγκυρο αρχείο άδειας και εισάγετε τις απαιτούμενες κλάσεις· στη συνέχεια δημιουργήστε ένα αντικείμενο `Viewer`, φορτώστε το στοχευόμενο έγγραφο και καλέστε `viewer.render` με τις κατάλληλες επιλογές—όπως `HtmlOptions` για έξοδο HTML ή `ImageOptions` για απόδοση εικόνας—για να παραγάγετε την επιθυμητή μορφή με ελάχιστο κώδικα.  
-Η κλάση `Viewer` στη Java είναι το κύριο API που ανοίγει ένα έγγραφο και το αποδίδει στην επιθυμητή μορφή. Δημιουργείτε μια παρουσία `Viewer`, φορτώνετε το αρχείο και καλείτε `viewer.render(documentPath, new HtmlOptions())` για έξοδο HTML ή `ImageOptions` για έξοδο εικόνας.
+Η κλάση `Viewer` στη Java είναι το κύριο στοιχείο του API του GroupDocs Viewer· ανοίγει ένα έγγραφο, διαμορφώνει τις επιλογές απόδοσης και εκτελεί λειτουργίες απόδοσης όπως `render` με `HtmlOptions` ή `ImageOptions`, επιτρέποντας στους προγραμματιστές να παράγουν έξοδο σε HTML, εικόνα ή PDF αποδοτικά.  
+Προσθέστε την εξάρτηση GroupDocs Viewer Maven (ή Gradle) στο έργο σας, διαμορφώστε ένα έγκυρο αρχείο άδειας και εισάγετε τις απαιτούμενες κλάσεις· στη συνέχεια δημιουργήστε ένα αντικείμενο `Viewer`, φορτώστε το στόχο έγγραφο και καλέστε `viewer.render` με τις κατάλληλες επιλογές—όπως `HtmlOptions` για έξοδο HTML ή `ImageOptions` για απόδοση εικόνας—για να παραγάγετε την επιθυμητή μορφή με ελάχιστο κώδικα.
 
 Για τους προγραμματιστές Java, οι προαπαιτήσεις είναι παρόμοιες:
 
 - JDK 8 ή νεότερο εγκατεστημένο  
 - Σύστημα κατασκευής Maven ή Gradle διαμορφωμένο  
-- Εξάρτηση GroupDocs Viewer for Java προστέθηκε στο έργο σας  
+- Η εξάρτηση GroupDocs Viewer for Java προστέθηκε στο έργο σας  
 
 Αυτοί είναι σύνδεσμοι σε μερικούς χρήσιμους πόρους Java:
 
-- [Ξεκινώντας](./java/getting-started/)
-- [Φόρτωση Εγγράφου](./java/document-loading/)
-- [Βασικές Αρχές Απόδοσης](./java/rendering-basics/)
-- [Προηγμένη Απόδοση](./java/advanced-rendering/)
-- [Βελτιστοποίηση Απόδοσης](./java/performance-optimization/)
-- [Ασφάλεια & Δικαιώματα](./java/security-permissions/)
-- [Υδατογραφήματα & Σχόλια](./java/watermarks-annotations/)
-- [Υποστήριξη Μορφών Αρχείων](./java/file-formats-support/)
-- [Απόδοση Εγγράφων στο Cloud & Απομακρυσμένα](./java/cloud-remote-document-rendering/)
-- [Caching & Διαχείριση Πόρων](./java/caching-resource-management/)
-- [Μεταδεδομένα & Ιδιότητες](./java/metadata-properties/)
-- [Εξαγωγή & Μετατροπή](./java/export-conversion/)
-- [Προσαρμοσμένη Απόδοση](./java/custom-rendering/)
+- [Getting Started](./java/getting-started/)
+- [Document Loading](./java/document-loading/)
+- [Rendering Basics](./java/rendering-basics/)
+- [Advanced Rendering](./java/advanced-rendering/)
+- [Performance Optimization](./java/performance-optimization/)
+- [Security & Permissions](./java/security-permissions/)
+- [Watermarks & Annotations](./java/watermarks-annotations/)
+- [File Formats Support](./java/file-formats-support/)
+- [Cloud & Remote Document Rendering](./java/cloud-remote-document-rendering/)
+- [Caching & Resource Management](./java/caching-resource-management/)
+- [Metadata & Properties](./java/metadata-properties/)
+- [Export & Conversion](./java/export-conversion/)
+- [Custom Rendering](./java/custom-rendering/)
 
-## Συχνές Ερωτήσεις
+## Πώς η απόδοση του GroupDocs Viewer βελτιώνει την απόδοση;
 
-**Ε: Χρειάζεται να εγκαταστήσω κάποιο επιπλέον λογισμικό για να χρησιμοποιήσω το GroupDocs Viewer;**  
-Απάντηση: Όχι, δεν απαιτείται εξωτερικό λογισμικό· το API διαχειρίζεται όλη την απόδοση εσωτερικά.
+Η απόδοση του GroupDocs Viewer μειώνει το χρόνο επεξεργασίας στην πλευρά του διακομιστή με την προσωρινή αποθήκευση (caching) των αποδομένων σελίδων και την επαναχρησιμοποίηση τους για επόμενα αιτήματα, κάτι που μπορεί να μειώσει την καθυστέρηση έως και 70 % για συχνά προσπελαζόμενα έγγραφα. Η μηχανή επίσης μεταδίδει δεδομένα εικόνας απευθείας στον πελάτη, αποφεύγοντας τη φόρτωση ολόκληρου του εγγράφου στη μνήμη και επιτρέποντας ομαλή σελιδοποίηση ακόμη και για αρχεία με εκατοντάδες σελίδες.
 
-**Ε: Μπορώ να αποδώσω έγγραφα με προστασία κωδικού;**  
-Απάντηση: Ναι, μπορείτε να περάσετε τον κωδικό πρόσβασης κατά τη φόρτωση του εγγράφου μέσω του API.
+## Συνηθισμένα προβλήματα και συμβουλές αντιμετώπισης
 
-**Ε: Πώς το caching βελτιώνει την απόδοση;**  
-Απάντηση: Το caching αποθηκεύει τις αποδοθείσες σελίδες ή εικόνες, μειώνοντας τον χρόνο επεξεργασίας για επόμενα αιτήματα.
+- **Αιχμές μνήμης σε μεγάλα PDF:** Ενεργοποιήστε `DocumentLoadOptions` με `LoadMode.Stream` για επεξεργασία σελίδων με καθυστέρηση.  
+- **Λανθασμένη διάταξη σε αρχεία CAD:** Χρησιμοποιήστε `CadOptions` για να καθορίσετε την απαιτούμενη διάταξη (π.χ., model space vs. paper space).  
+- **Το υδατογράφημα δεν εμφανίζεται:** Βεβαιωθείτε ότι η αδιαφάνεια του υδατογραφήματος είναι πάνω από 0 % και ότι οι επιλογές απόδοσης αναφέρονται στο σωστό αντικείμενο `WatermarkOptions`.  
+- **Το caching δεν είναι αποτελεσματικό:** Επαληθεύστε ότι ο φάκελος cache έχει δικαιώματα εγγραφής και ότι οι `CacheOptions` είναι σωστά διαμορφωμένες στις ρυθμίσεις του viewer.
 
-**Ε: Είναι δυνατόν να προσθέσω υδατογραφήματα στις αποδοθείσες σελίδες;**  
-Απάντηση: Απόλυτα—αφιερωμένα tutorials δείχνουν πώς να επικάλυψετε κείμενο ή εικόνα ως υδατογράφημα κατά την απόδοση.
+## Συχνές ερωτήσεις
 
-**Ε: Ποιες μορφές αρχείων υποστηρίζονται αμέσως;**  
-Απάντηση: Πάνω από 170 μορφές, συμπεριλαμβανομένων PDF, DOCX, XLSX, PPTX, DWG, DWF, SVG και πολλών τύπων εικόνων.
+**Q:** Χρειάζεται να εγκαταστήσω κάποιο επιπλέον λογισμικό για να χρησιμοποιήσω το GroupDocs Viewer;  
+A: Δεν απαιτείται εξωτερικό λογισμικό· το API διαχειρίζεται όλη την απόδοση εσωτερικά.
+
+**Q:** Μπορώ να αποδώσω έγγραφα προστατευμένα με κωδικό;  
+A: Ναι, μπορείτε να περάσετε τον κωδικό κατά τη φόρτωση του εγγράφου μέσω του API.
+
+**Q:** Πώς το caching βελτιώνει την απόδοση;  
+A: Το caching αποθηκεύει τις αποδομένες σελίδες ή εικόνες, μειώνοντας το χρόνο επεξεργασίας για επόμενα αιτήματα.
+
+**Q:** Μπορεί να προστεθούν υδατογραφήματα σε αποδομένες σελίδες;  
+A: Απόλυτα—αφιερωμένα tutorials δείχνουν πώς να επικάλυψη κειμένου ή εικόνας ως υδατογραφήματα κατά την απόδοση.
+
+**Q:** Ποιες μορφές αρχείων υποστηρίζονται αμέσως;  
+A: Πάνω από 170 μορφές, συμπεριλαμβανομένων PDF, DOCX, XLSX, PPTX, DWG, DWF, SVG και πολλών τύπων εικόνων.
 
 ---
 
-**Τελευταία Ενημέρωση:** 2026-10-26  
-**Δοκιμάστηκε Με:** GroupDocs.Viewer 23.11 for .NET & Java  
+**Τελευταία ενημέρωση:** 2026-12-26  
+**Δοκιμή με:** GroupDocs.Viewer 23.11 for .NET & Java  
 **Συγγραφέας:** GroupDocs
