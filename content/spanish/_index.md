@@ -1,15 +1,17 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-26
-description: El tutorial de renderizado de GroupDocs Viewer le ayuda a renderizar,
+date: 2026-12-26
+description: El tutorial de renderizado de GroupDocs Viewer muestra cómo renderizar,
   almacenar en caché y aplicar marcas de agua a documentos en más de 170 formatos
-  en .NET y Java.
+  en .NET y Java para una visualización de alta fidelidad.
 is_root: true
 keywords:
-- groupdocs viewer rendering tutorial
+- groupdocs viewer rendering
 - document rendering
 - file format support
-lastmod: 2026-10-26
+- caching
+- watermarks
+lastmod: 2026-12-26
 linktitle: Tutoriales de GroupDocs Viewer
 og_description: El tutorial de renderizado de GroupDocs Viewer muestra cómo renderizar,
   almacenar en caché y aplicar marcas de agua a documentos en más de 170 formatos
@@ -19,7 +21,7 @@ og_image_alt: 'Guide: Render and display documents with GroupDocs Viewer in .NET
 og_title: Tutorial de renderizado de GroupDocs Viewer – renderizar documentos
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-26'
+  dateModified: '2026-12-26'
   description: GroupDocs Viewer rendering tutorial covers rendering, caching, watermarks,
     and document rendering across 170+ formats in .NET and Java.
   headline: GroupDocs Viewer rendering tutorial – render documents
@@ -64,11 +66,11 @@ En este **tutorial de renderizado de GroupDocs Viewer**, aprenderás cómo rende
 
 ## ¿Qué es el tutorial de renderizado de GroupDocs Viewer?
 
-El tutorial de renderizado de GroupDocs Viewer es una colección curada de guías paso a paso que muestra cómo cargar, renderizar y personalizar la visualización de documentos en tus aplicaciones usando la API de GroupDocs Viewer para .NET y Java; al cargar un documento con la API Viewer y llamar a un método de renderizado obtienes instantáneamente salida en HTML, imagen o PDF, lo que permite un desarrollo rápido.
+El **tutorial de renderizado de GroupDocs Viewer** es una colección curada de guías paso a paso que muestran cómo cargar, renderizar y personalizar la visualización de documentos en tus aplicaciones usando la API de GroupDocs Viewer para .NET y Java. Al cargar un documento con la API Viewer y llamar a un método de renderizado, obtienes instantáneamente salida en HTML, imagen o PDF, lo que permite un desarrollo rápido.
 
 ## ¿Por qué usar GroupDocs Viewer para el renderizado de documentos?
 
-GroupDocs Viewer admite más de 170 formatos de archivo y puede procesar documentos de hasta 500 páginas en menos de dos segundos en hardware de servidor típico, ofreciendo una fidelidad visual pixel‑perfecta sin ningún software externo; este renderizado de alto rendimiento proporciona una representación precisa en HTML, imágenes o PDF, lo que lo hace ideal para aplicaciones web, de escritorio y móviles.
+GroupDocs Viewer soporta **más de 170 formatos de archivo** y puede procesar documentos de hasta **500 páginas en menos de dos segundos** en hardware de servidor típico, ofreciendo una fidelidad visual pixel‑perfecta sin software externo. Este renderizado de alto rendimiento proporciona una representación precisa en HTML, imágenes o PDF, lo que lo hace ideal para aplicaciones web, de escritorio y móviles.
 
 - **Amplio soporte de formatos:** Más de 170 tipos de archivo, incluidos documentos CAD complejos y de oficina.  
 - **Renderizado de alta fidelidad:** Representación visual precisa en HTML, imágenes o PDF.  
@@ -76,19 +78,19 @@ GroupDocs Viewer admite más de 170 formatos de archivo y puede procesar documen
 - **Arquitectura extensible:** Personaliza los pipelines de renderizado, agrega marcas de agua o integra caché con un esfuerzo mínimo.  
 
 {{% alert color="primary" %}}
-Potencia tus aplicaciones .NET con capacidades de visualización de documentos de alta fidelidad. Nuestros tutoriales de GroupDocs.Viewer para .NET proporcionan todo lo que necesitas saber para integrar un visor de documentos potente. Aprende a renderizar más de 170 formatos de documento a HTML, JPEG, PNG y PDF. Explora temas avanzados como renderizar diseños específicos en dibujos CAD, manejar archivos adjuntos de documentos y optimizar el rendimiento. Comienza a crear experiencias de visualización de documentos robustas y profesionales en C#, ASP.NET y otros frameworks .NET.
+Potencia tus aplicaciones .NET con capacidades de visualización de documentos de alta fidelidad. Nuestros tutoriales de GroupDocs.Viewer para .NET proporcionan todo lo que necesitas saber para integrar un visor de documentos potente. Aprende a renderizar más de 170 formatos de documentos a HTML, JPEG, PNG y PDF. Explora temas avanzados como renderizar diseños específicos en dibujos CAD, manejar adjuntos de documentos y optimizar el rendimiento. Comienza a crear experiencias de visualización de documentos robustas y profesionales en C#, ASP.NET y otros frameworks .NET.
 {{% /alert %}}
 
 ## Cómo comenzar con GroupDocs Viewer en .NET
 
-Instala el paquete NuGet `GroupDocs.Viewer`, agrega una licencia válida y referencia el espacio de nombres apropiado en tu proyecto; luego crea una instancia de `Viewer` y llama a uno de sus métodos de renderizado —como `RenderDocument` para salida HTML o `RenderPages` con `ImageOptions` para imágenes PNG/JPEG— para renderizar cualquier documento compatible con solo unas pocas líneas de código.  
-La clase `Viewer` es el componente central que carga un documento y proporciona métodos de renderizado como `RenderDocument` y `RenderPages`.
+La clase `Viewer` es el componente central de la API de GroupDocs Viewer; carga un documento, gestiona los pipelines de renderizado y proporciona métodos como `RenderDocument` para salida HTML y `RenderPages` con `ImageOptions` para imágenes PNG/JPEG, permitiendo a los desarrolladores generar representaciones visuales con código mínimo.  
+Instala el paquete NuGet `GroupDocs.Viewer`, agrega una licencia válida y referencia el espacio de nombres apropiado en tu proyecto; luego crea una instancia de `Viewer` y llama a uno de sus métodos de renderizado —como `RenderDocument` para salida HTML o `RenderPages` con `ImageOptions` para imágenes PNG/JPEG— para renderizar cualquier documento compatible con solo unas pocas líneas de código.
 
-Antes de sumergirte en las guías detalladas, asegúrate de contar con los siguientes requisitos previos:
+Antes de sumergirte en las guías detalladas, asegúrate de cumplir los siguientes requisitos previos:
 
-- .NET 5/6 o .NET Framework 4.6+ instalado
-- Una licencia válida de GroupDocs Viewer (o una prueba gratuita)
-- Paquete NuGet `GroupDocs.Viewer` agregado a tu proyecto
+- .NET 5/6 o .NET Framework 4.6+ instalado  
+- Una licencia válida de GroupDocs Viewer (o una prueba gratuita)  
+- Paquete NuGet `GroupDocs.Viewer` añadido a tu proyecto  
 
 Estos son enlaces a algunos recursos útiles de .NET:
 
@@ -104,7 +106,7 @@ Estos son enlaces a algunos recursos útiles de .NET:
 - [Renderizado de documentos a PDF](./net/rendering-documents-pdf/)
 - [Renderizado de documentos a imágenes](./net/rendering-documents-images/)
 - [Renderizado de documentos a HTML](./net/rendering-documents-html/)
-- [Procesamiento de archivos adjuntos de documentos](./net/processing-document-attachments/)
+- [Procesamiento de adjuntos de documentos](./net/processing-document-attachments/)
 - [Renderizado de archivos de texto](./net/rendering-text-files/)
 - [Renderizado de documentos Visio](./net/rendering-visio-documents/)
 - [Renderizado de documentos web](./net/rendering-web-documents/)
@@ -127,19 +129,19 @@ Estos son enlaces a algunos recursos útiles de .NET:
 - [Renderizado personalizado](./net/custom-rendering/)
 
 {{% alert color="primary" %}}
-Integra un visor de documentos versátil y eficiente en tus aplicaciones Java con GroupDocs.Viewer para Java. Nuestros tutoriales te guiarán en cada paso, desde la configuración de tu entorno hasta la implementación de funciones avanzadas de renderizado. Aprende a mostrar numerosos formatos de archivo, incluidos documentos complejos como archivos CAD de múltiples diseños y archivos comprimidos protegidos con contraseña. Sigue nuestros ejemplos para renderizar documentos a HTML5, imágenes y PDF, habilitando la visualización de documentos multiplataforma con facilidad.
+Integra un visor de documentos versátil y eficiente en tus aplicaciones Java con GroupDocs.Viewer para Java. Nuestros tutoriales te guiarán a través de cada paso, desde la configuración de tu entorno hasta la implementación de funciones avanzadas de renderizado. Aprende a mostrar numerosos formatos de archivo, incluidos documentos complejos como archivos CAD de múltiples diseños y archivos comprimidos protegidos con contraseña. Sigue nuestros ejemplos para renderizar documentos a HTML5, imágenes y PDF, habilitando la visualización de documentos multiplataforma con facilidad.
 {{% /alert %}}
 
 ## Cómo comenzar con GroupDocs Viewer en Java
 
-Agrega la dependencia de GroupDocs Viewer Maven (o Gradle) a tu proyecto, configura un archivo de licencia válido e importa las clases requeridas; luego instancia un objeto `Viewer`, carga el documento objetivo e invoca `viewer.render` con las opciones apropiadas —como `HtmlOptions` para salida HTML o `ImageOptions` para renderizado de imágenes— para producir el formato deseado con código mínimo.  
-La clase `Viewer` en Java es la API principal que abre un documento y lo renderiza al formato deseado. Creas una instancia de `Viewer`, cargas el archivo e invocas `viewer.render(documentPath, new HtmlOptions())` para salida HTML o `ImageOptions` para salida de imagen.
+La clase `Viewer` en Java es el componente principal de la API de GroupDocs Viewer; abre un documento, configura opciones de renderizado y ejecuta operaciones de renderizado como `render` con `HtmlOptions` o `ImageOptions`, permitiendo a los desarrolladores producir salida HTML, imagen o PDF de manera eficiente.  
+Agrega la dependencia de GroupDocs Viewer Maven (o Gradle) a tu proyecto, configura un archivo de licencia válido e importa las clases requeridas; luego instancia un objeto `Viewer`, carga el documento objetivo e invoca `viewer.render` con las opciones apropiadas —como `HtmlOptions` para salida HTML o `ImageOptions` para renderizado de imágenes— para producir el formato deseado con código mínimo.
 
 Para los desarrolladores Java, los requisitos previos son similares:
 
-- JDK 8 o superior instalado
-- Sistema de compilación Maven o Gradle configurado
-- Dependencia de GroupDocs Viewer para Java agregada a tu proyecto
+- JDK 8 o superior instalado  
+- Sistema de compilación Maven o Gradle configurado  
+- Dependencia de GroupDocs Viewer para Java añadida a tu proyecto  
 
 Estos son enlaces a algunos recursos útiles de Java:
 
@@ -157,9 +159,20 @@ Estos son enlaces a algunos recursos útiles de Java:
 - [Exportación y conversión](./java/export-conversion/)
 - [Renderizado personalizado](./java/custom-rendering/)
 
+## ¿Cómo mejora el rendimiento el renderizado de GroupDocs Viewer?
+
+El renderizado de GroupDocs Viewer reduce el tiempo de procesamiento del servidor al almacenar en caché las páginas renderizadas y reutilizarlas para solicitudes posteriores, lo que puede reducir la latencia hasta en un 70 % para documentos accedidos con frecuencia. El motor también transmite datos de imagen directamente al cliente, evitando cargas completas del documento en memoria y permitiendo una paginación fluida incluso para archivos de cientos de páginas.
+
+## Problemas comunes y consejos de solución
+
+- **Picos de memoria en PDFs grandes:** Habilita `DocumentLoadOptions` con `LoadMode.Stream` para procesar páginas de forma perezosa.  
+- **Diseño incorrecto en archivos CAD:** Usa `CadOptions` para especificar el diseño requerido (p. ej., espacio modelo vs. espacio papel).  
+- **La marca de agua no aparece:** Asegúrate de que la opacidad de la marca de agua esté establecida por encima del 0 % y de que las opciones de renderizado referencien el objeto `WatermarkOptions` correcto.  
+- **El caché no es efectivo:** Verifica que el directorio de caché tenga permisos de escritura y que `CacheOptions` estén configurados correctamente en la configuración del visor.
+
 ## Preguntas frecuentes
 
-**Q: ¿Necesito instalar algún software adicional para usar GroupDocs Viewer?**  
+**Q: ¿Necesito instalar software adicional para usar GroupDocs Viewer?**  
 A: No se requiere software externo; la API maneja todo el renderizado internamente.
 
 **Q: ¿Puedo renderizar documentos protegidos con contraseña?**  
@@ -169,13 +182,13 @@ A: Sí, puedes pasar la contraseña al cargar el documento a través de la API.
 A: El caché almacena páginas o imágenes renderizadas, reduciendo el tiempo de procesamiento para solicitudes posteriores.
 
 **Q: ¿Es posible agregar marcas de agua a las páginas renderizadas?**  
-A: Absolutamente — los tutoriales dedicados muestran cómo superponer marcas de agua de texto o imagen durante el renderizado.
+A: Absolutamente—los tutoriales dedicados muestran cómo superponer marcas de agua de texto o imagen durante el renderizado.
 
-**Q: ¿Qué formatos de archivo son compatibles de forma predeterminada?**  
-A: Más de 170 formatos, incluidos PDF, DOCX, XLSX, PPTX, DWG, DWF, SVG y muchos tipos de imagen.
+**Q: ¿Qué formatos de archivo son compatibles de forma nativa?**  
+A: Más de 170 formatos, incluidos PDF, DOCX, XLSX, PPTX, DWG, DWF, SVG y muchos tipos de imágenes.
 
 ---
 
-**Última actualización:** 2026-10-26  
+**Última actualización:** 2026-12-26  
 **Probado con:** GroupDocs.Viewer 23.11 for .NET & Java  
 **Autor:** GroupDocs
